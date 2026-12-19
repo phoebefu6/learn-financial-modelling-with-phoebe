@@ -1,0 +1,9 @@
+driver,unit,low,base,high
+Marketing spend,£ per month,30000,30000,30000
+Cost to win one subscriber (CAC),£ per new subscriber,75,60,50
+Monthly cancellation rate,share of subscribers per month,0.08,0.06,0.045
+Price per box,£ per subscriber per month,24,24,26
+"Cost per box: plants, box, delivery",£ per subscriber per month,14,13,12.5
+Payment fee,share of price,0.03,0.03,0.03
+Fixed costs,£ per month,18000,18000,18000
+Cash at the start,£,400000,400000,400000

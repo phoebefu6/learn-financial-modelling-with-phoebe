@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. What one subscriber leaves each month, what it cost to win them, how long it takes to earn that back, and what they are worth over their life. Then drive Cinderwell&#x27;s model to find which single change clears the bar, and which never can.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Unit economics - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 4 of 6. What one subscriber leaves each month, what it cost to win them, how long it takes to earn that back, and what they are worth over their life. Then drive Cinderwell&#x27;s model to find which single change clears the bar, and which never can.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a4-unit-economics.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unit economics - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. What one subscriber leaves each month, what it cost to win them, how long it takes to earn that back, and what they are worth over their life. Then drive Cinderwell&#x27;s model to find which single change clears the bar, and which never can.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Unit economics - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 4 of 6</div>
+    <h1><span class="accent">Unit economics</span></h1>
+    <p class="sub">Session 3 built revenue from cohorts. Now the question becomes per subscriber: what does one leave each month, what did it cost to win them, and are they worth it? Four numbers answer it, and one of them is argued about by people who know the field well.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Contribution, CAC and payback, LTV and its critics</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the Driver Model</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">The example is still <strong>Cinderwell, a constructed plant-subscription business</strong>. Its base case: £24 a box, a 3% payment fee, £13 for the plants, box and delivery, £60 to win each new subscriber, and 6% of subscribers cancelling each month. <strong>Contribution</strong> is what a subscriber leaves after the costs that come with them. <strong>CAC</strong>, customer acquisition cost, is what it costs to win one. <strong>LTV</strong>, lifetime value, is the contribution a subscriber leaves over their whole time as a customer.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with the four numbers for Cinderwell's base case, five answers you found by driving the model, and a one-line note on what LTV can and cannot tell you.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers contribution</span>
+      <h2>What one subscriber leaves each month</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Start with one box. Take away every cost that comes with it: the payment fee and the box itself. What is left is the contribution. Fixed costs are not in it, because they do not change with one more subscriber.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar for one 24 pound box split into three parts: payment fee 72 pence, box cost 13 pounds, and 10 pounds 28 left. Below, fixed costs of 18,000 pounds a month sit apart, covered by the whole stack of subscribers.">
+        <defs>
+          <filter id="a4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4aA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a4aH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4aI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a4aL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a4aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a4aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="46" width="26" height="54" rx="10" fill="#F2FAF7"/>
+          <rect x="70" y="46" width="420" height="54" rx="10" fill="#DBEEFB"/>
+          <rect x="494" y="46" width="330" height="54" rx="10" fill="#D1EDE4"/>
+          <path d="M659 106 L659 150" marker-end="url(#a4aAr)"/>
+          <rect x="560" y="156" width="260" height="66" rx="10" fill="#FFFFFF"/>
+          <rect x="40" y="164" width="160" height="54" rx="3" fill="#F2FAF7"/><circle cx="48" cy="172" r="2"/><circle cx="48" cy="210" r="2"/><circle cx="192" cy="172" r="2"/><circle cx="192" cy="210" r="2"/>
+        </g>
+        <text class="a4aA" x="40" y="34">ONE BOX, £24</text>
+        <text class="a4aH" x="82" y="69.0">Box cost £13.00</text>
+        <text class="a4aI" x="82" y="85.0">plants, box, delivery</text>
+        <text class="a4aH" x="506" y="69.0">Left: £10.28</text>
+        <text class="a4aI" x="506" y="85.0">the contribution</text>
+        <text class="a4aS" x="40" y="122">payment fee £0.72 (3% of £24)</text>
+        <text class="a4aH" x="572" y="177.5">x 4,669 subscribers</text>
+        <text class="a4aS" x="572" y="193.5">covers £48,000 a month of</text>
+        <text class="a4aS" x="572" y="208.5">marketing and fixed costs</text>
+        <text class="a4aL" x="220" y="186">Fixed costs, £18,000 a month:</text>
+        <text class="a4aS" x="220" y="204">rent and payroll, not per box</text>
+        <text class="a4aN" x="40" y="268">Constructed Cinderwell base case. £24 x (1 - 3%) - £13 = £10.28.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one box, split</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Contribution, not revenue<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Revenue per subscriber is £24, but £13.72 of it leaves again with the box and the fee. The <strong>£10.28</strong> left is what pays for marketing, rent and payroll. Every unit-economics number below is built on contribution. Built on revenue, payback would look more than twice as fast.</p><pre class="fmd-code"><code>Outputs!C4   =Inputs!C9*(1-Inputs!C11)-Inputs!C10
+             price  x (1 - fee)    - cost per box</code></pre><p class="fmd-codenote">The formula in the starter workbook, with the inputs it reads.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>When the cash turns<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Marketing and fixed costs together are £48,000 a month. At £10.28 each, Cinderwell needs <strong>4,669 subscribers</strong> to cover them. It has 4,605 in month 13 and 4,829 in month 14. So cash flow turns positive in month 14, and the cash balance is at its lowest in month 13: £147,969. The model in session 3 gives the same month, from the cohorts.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Which costs are variable<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A cost belongs in contribution if one more subscriber brings it. The box and the payment fee do. Customer support might, partly. Rent does not. When in doubt, ask what happens to the cost if Cinderwell had 1,000 more subscribers next month. Price itself is a driver here; how customers respond to a price change is the subject of <a href="https://phoebefu6.github.io/learn-pricing-analytics-with-phoebe/">Pricing Analytics</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The margin that was revenue.</strong> Cinderwell's first investor pack showed payback in 2.5 months: £60 divided by £24. The investor's analyst redid it on contribution, £60 divided by £10.28, and got 5.8. Nothing in the business had changed. The first number had left out the box.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers CAC and payback</span>
+      <h2>What it cost to win them, and how long to earn it back</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">CAC is all the marketing in a period divided by the new subscribers it brought. Payback is CAC divided by the monthly contribution: the months until one subscriber has paid back what it cost to win them.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dashed bar for the 60 pound CAC. Below it, blocks of 10 pounds 28, one per month: five full blocks and most of a sixth reach the end of the dashed bar, 5.8 months. A second row, drawn to the same scale, shows that with 6 percent leaving each month the blocks shrink, and seven of them are needed.">
+        <defs>
+          <filter id="a4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4bA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a4bB { font: 800 12px Inter, sans-serif; fill: #0B5785; }
+          .a4bL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a4bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a4bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="46" width="600" height="30" rx="10" fill="#FFFFFF" stroke-dasharray="6 5"/>
+          <rect x="40" y="92" width="103" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="143" y="92" width="103" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="246" y="92" width="103" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="348" y="92" width="103" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="451" y="92" width="103" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="554" y="92" width="86" height="24" rx="6" fill="#D1EDE4"/>
+          <rect x="40" y="166" width="103" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="143" y="166" width="97" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="239" y="166" width="91" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="330" y="166" width="85" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="416" y="166" width="80" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="496" y="166" width="75" height="24" rx="6" fill="#DBEEFB"/>
+          <rect x="571" y="166" width="71" height="24" rx="6" fill="#DBEEFB"/>
+        </g>
+        <text class="a4bA" x="40" y="34">CAC: £30,000 / 500 NEW = £60</text>
+        <text class="a4bB" x="652" y="66">£60</text>
+        <text class="a4bL" x="652" y="109">5.8 months</text>
+        <text class="a4bS" x="40" y="140">If the subscriber stays every month: £60 / £10.28 = 5.8</text>
+        <text class="a4bL" x="700" y="183">about 7.0</text>
+        <text class="a4bS" x="40" y="214">With 6% leaving each month, a group of new subscribers</text>
+        <text class="a4bS" x="40" y="230">has earned £53 each after 6 months and £60 after 7.</text>
+        <text class="a4bN" x="40" y="268">Constructed Cinderwell base case.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - months of contribution until CAC is covered</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>CAC: all of it, divided by the new<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Divide <em>all</em> the marketing spend by <em>all</em> the new subscribers in the same period: £30,000 / 500 = <strong>£60</strong>. Leaving out the agency fee, or counting subscribers who came by word of mouth as if marketing bought them, makes CAC look smaller than it is. Whichever way you count, write it next to the number, and use the same way every month.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Payback, and the guide people quote<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>£60 / £10.28 = <strong>5.8 months</strong>. David Skok's widely used guide to subscription metrics says "many of the best SaaS businesses are able to recover their CAC in 5-7 months". The same guide calls profitability "anemic" if it takes beyond 12 months. Both lines are in the guide, and it adds that these are "only guidelines". Cinderwell's board chose 6 months as its bar: inside the best range, and well inside 12.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Simple payback assumes nobody leaves<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>5.8 months is the time for one subscriber who stays. In a real group, 6% leave each month, so the group earns less each month than it did the month before. Per starting subscriber, it has earned £53.14 after 6 months and £60.23 after 7: <strong>about 7.0 months</strong>, not 5.8. Both are correct answers to different questions. Say which one you show.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A guide, not a law.</strong> Skok wrote his metrics guide in 2013 for software companies, where a customer usually costs almost nothing to serve. Cinderwell ships a physical box every month, so each subscriber brings a real cost. Using his numbers as a bar is a choice the board made, and the model writes it down on the Inputs sheet, where anyone can change it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers LTV, and its critics</span>
+      <h2>Lifetime value, and why it is argued about</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">If 6% of subscribers leave each month, the average subscriber stays 1 / 0.06 = 16.7 months. Multiply by what they leave each month and you have lifetime value: £10.28 / 0.06 = £171.33. Divide by CAC and you have the ratio people quote: 2.86.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bars for one subscriber&#x27;s expected contribution each month, shrinking by 6 percent a month over 40 months. A label says the bars add up to 171 pounds 33. Beside it, a balance compares LTV of 171 pounds 33 with three times CAC, 180 pounds: the CAC side sits lower.">
+        <defs>
+          <filter id="a4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4cA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a4cH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4cI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a4cL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a4cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a4cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a4cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="60" width="9" height="110" rx="6" fill="#D1EDE4"/>
+          <rect x="52" y="67" width="9" height="103" rx="6" fill="#D1EDE4"/>
+          <rect x="64" y="73" width="9" height="97" rx="6" fill="#D1EDE4"/>
+          <rect x="76" y="79" width="9" height="91" rx="6" fill="#D1EDE4"/>
+          <rect x="88" y="84" width="9" height="86" rx="6" fill="#D1EDE4"/>
+          <rect x="100" y="89" width="9" height="81" rx="6" fill="#D1EDE4"/>
+          <rect x="112" y="94" width="9" height="76" rx="6" fill="#D1EDE4"/>
+          <rect x="124" y="99" width="9" height="71" rx="6" fill="#D1EDE4"/>
+          <rect x="136" y="103" width="9" height="67" rx="6" fill="#D1EDE4"/>
+          <rect x="148" y="107" width="9" height="63" rx="6" fill="#D1EDE4"/>
+          <rect x="160" y="111" width="9" height="59" rx="6" fill="#D1EDE4"/>
+          <rect x="172" y="114" width="9" height="56" rx="6" fill="#D1EDE4"/>
+          <rect x="184" y="118" width="9" height="52" rx="6" fill="#D1EDE4"/>
+          <rect x="196" y="121" width="9" height="49" rx="6" fill="#D1EDE4"/>
+          <rect x="208" y="124" width="9" height="46" rx="6" fill="#D1EDE4"/>
+          <rect x="220" y="127" width="9" height="43" rx="6" fill="#D1EDE4"/>
+          <rect x="232" y="129" width="9" height="41" rx="6" fill="#D1EDE4"/>
+          <rect x="244" y="132" width="9" height="38" rx="6" fill="#D1EDE4"/>
+          <rect x="256" y="134" width="9" height="36" rx="6" fill="#D1EDE4"/>
+          <rect x="268" y="136" width="9" height="34" rx="6" fill="#D1EDE4"/>
+          <rect x="280" y="138" width="9" height="32" rx="6" fill="#D1EDE4"/>
+          <rect x="292" y="140" width="9" height="30" rx="6" fill="#D1EDE4"/>
+          <rect x="304" y="142" width="9" height="28" rx="6" fill="#D1EDE4"/>
+          <rect x="316" y="143" width="9" height="27" rx="6" fill="#D1EDE4"/>
+          <rect x="328" y="145" width="9" height="25" rx="6" fill="#D1EDE4"/>
+          <rect x="340" y="147" width="9" height="23" rx="6" fill="#D1EDE4"/>
+          <rect x="352" y="148" width="9" height="22" rx="6" fill="#D1EDE4"/>
+          <rect x="364" y="149" width="9" height="21" rx="6" fill="#D1EDE4"/>
+          <rect x="376" y="151" width="9" height="19" rx="6" fill="#D1EDE4"/>
+          <rect x="388" y="152" width="9" height="18" rx="6" fill="#D1EDE4"/>
+          <rect x="400" y="153" width="9" height="17" rx="6" fill="#D1EDE4"/>
+          <rect x="412" y="154" width="9" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="424" y="155" width="9" height="15" rx="6" fill="#D1EDE4"/>
+          <rect x="436" y="156" width="9" height="14" rx="6" fill="#D1EDE4"/>
+          <rect x="448" y="157" width="9" height="13" rx="6" fill="#D1EDE4"/>
+          <rect x="460" y="157" width="9" height="13" rx="6" fill="#D1EDE4"/>
+          <rect x="472" y="158" width="9" height="12" rx="6" fill="#D1EDE4"/>
+          <rect x="484" y="159" width="9" height="11" rx="6" fill="#D1EDE4"/>
+          <rect x="496" y="160" width="9" height="10" rx="6" fill="#D1EDE4"/>
+          <rect x="508" y="160" width="9" height="10" rx="6" fill="#D1EDE4"/>
+          <path d="M40 172 L520 172" fill="none"/>
+          <path d="M690 90 L690 220" fill="none"/>
+          <path d="M610 86 L770 108" fill="none"/>
+          <rect x="570" y="96" width="100" height="54" rx="10" fill="#D1EDE4"/>
+          <rect x="720" y="118" width="120" height="54" rx="10" fill="#DBEEFB"/>
+        </g>
+        <text class="a4cA" x="40" y="34">EXPECTED CONTRIBUTION, MONTH BY MONTH</text>
+        <text class="a4cS" x="40" y="192">month 1</text>
+        <text class="a4cS" x="520" y="192" text-anchor="end">month 40</text>
+        <text class="a4cS" x="160" y="80">these add up to</text>
+        <text class="a4cL" x="160" y="98">£10.28 / 0.06 = £171.33</text>
+        <text class="a4cH" x="582" y="119.0">LTV</text>
+        <text class="a4cI" x="582" y="135.0">£171.33</text>
+        <text class="a4cH" x="732" y="141.0">3 x CAC</text>
+        <text class="a4cI" x="732" y="157.0">£180</text>
+        <text class="a4cR" x="690" y="246" text-anchor="middle">LTV to CAC: 171.33 / 60 = 2.86</text>
+        <text class="a4cN" x="40" y="288">Constructed Cinderwell base case. The bar asks for at least 3; the base case falls short.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the shrinking bars add up to LTV</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>LTV in one line<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Simple LTV is contribution per month divided by the monthly cancellation rate. Both must be monthly. Cinderwell's base case: <strong>£171.33</strong>, and LTV to CAC is 171.33 / 60 = <strong>2.86</strong>.</p><pre class="fmd-code"><code>Outputs!C6   =C4/Inputs!C8     LTV: contribution / cancel rate
+Outputs!C7   =C6/Inputs!C7     LTV to CAC</code></pre>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two views of the same ratio<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The guide.</strong> Skok writes that "The best SaaS businesses have a LTV to CAC ratio that is higher than 3". Many boards, Cinderwell's included, use 3 as a bar.</p><p><strong>The warning.</strong> Bill Gurley, an investor at Benchmark, wrote in 2012 that the formula's danger is "its simplicity and certainty", and that its inputs "are interdependent not independent". Spend more on marketing and CAC usually rises; raise the price and cancellations may rise too. A model that holds each driver still can overstate what a change is worth.</p><p>Both can be true. Use the ratio as a check on the drivers, and test how it moves when they move together: session 5 does that.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What 16.7 months assumes<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Dividing by 6% assumes that rate holds for ever. The bars in the figure run on long after Cinderwell's 24 months of history. If later cancellations are higher than early ones, LTV is too big; if loyal subscribers stay for years, it is too small. Cohort data, session 3, is the only way to know which.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The fix that is not one.</strong> Cinderwell's base case fails the bar on one number: LTV to CAC is 2.86, not 3. The marketing manager proposed spending £45,000 a month instead of £30,000. More subscribers, more revenue, more cash by month 24: £414,816 instead of £265,877. LTV to CAC stayed at 2.86. Spending more buys more of the same subscriber; it does not change what each one is worth.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>The Driver Model</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Answer five questions by driving the model: pick a value for each driver and read the outputs. Then read the same formulas in the starter workbook, find every single change that clears the bar, and test a partner.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: answer five questions with the model, read the Outputs sheet in the workbook, find the single changes that clear the bar, and ask a partner.">
+        <defs>
+          <filter id="a4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4dB { font: 800 12px Inter, sans-serif; fill: #0B5785; }
+          .a4dI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a4dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a4dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a4dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a4dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="36" width="130" height="84" rx="8" fill="#FFFFFF"/><path d="M40 54 L170 54"/><circle cx="51" cy="45" r="2"/><circle cx="60" cy="45" r="2"/>
+          <rect x="54" y="64" width="22" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="79" y="64" width="22" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="104" y="64" width="22" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="129" y="64" width="22" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="54" y="90" width="70" height="16" rx="6" fill="#DBEEFB"/>
+          <path d="M186 78 L226 78" marker-end="url(#a4dAr)"/>
+          <rect x="238" y="40" width="90" height="18" fill="#DCEBE6"/><rect x="238" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="298" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="238" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="76" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="298" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="238" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="94" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="298" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="238" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="298" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="238" y="40" width="90" height="90" fill="none"/>
+          <path d="M340 78 L380 78" marker-end="url(#a4dAr)"/>
+          <g transform="translate(400 38) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#DBEEFB"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M494 78 L534 78" marker-end="url(#a4dAr)"/>
+          <g transform="translate(560 44) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+          <path d="M626 30 L816 30 Q826 30 826 40 L826 60 Q826 70 816 70 L654 70 L636 84 L638 70 L626 70 Q616 70 616 60 L616 40 Q616 30 626 30 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a4dB" x="105" y="156" text-anchor="middle">Five questions</text>
+        <text class="a4dS" x="105" y="174" text-anchor="middle">9 min</text>
+        <text class="a4dL" x="283" y="156" text-anchor="middle">Read the formulas</text>
+        <text class="a4dS" x="283" y="174" text-anchor="middle">5 min</text>
+        <text class="a4dL" x="435" y="156" text-anchor="middle">One change</text>
+        <text class="a4dS" x="435" y="174" text-anchor="middle">5 min</text>
+        <text class="a4dI" x="628" y="54.0">Why not just spend more?</text>
+        <text class="a4dL" x="670" y="156" text-anchor="middle">Test a partner</text>
+        <text class="a4dS" x="670" y="174" text-anchor="middle">3 min</text>
+        <text class="a4dN" x="30" y="222">Unit economics ask whether each customer is worth winning, before asking how many.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - drive it, read it, fix it, test it</figcaption>
+    </figure>
+
+    <div id="fmd-bench" data-mode="units"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show the base case.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Five questions.</strong> Nine minutes. Use only the model above: pick a value in each row, read the outputs and the cash line, and use <em>Back to base</em> between questions. Then check your answers.</p>
+        <div class="prompt-box good"><span class="label">★ The answers, after you have tried</span>1  2.86 (171.33 / 60)
+2  Marketing spend. It changes how many
+   subscribers, never what each is worth
+3  Month 24: at £20 a box, cash is still
+   falling at the end (-£118,302)
+4  None of the three. At 8%, even £28 gives
+   LTV to CAC of 2.95
+5  7.3 months (£75 / £10.28)</div>
+      </div>
+      <div class="step">
+        <p><strong>Read the formulas.</strong> Five minutes. Open <code>cinderwell-model.xlsx</code> from <a href="https://github.com/phoebefu6/learn-financial-modelling-with-phoebe/tree/main/starter">the starter</a> in Excel, Google Sheets or Numbers, and go to the Outputs sheet. Click C4 to C7 and read each formula. On paper: write the four formulas from memory, then check them.</p>
+        <div class="prompt-box good"><span class="label">★ The Outputs sheet</span>C4  contribution  =Inputs!C9*(1-Inputs!C11)-Inputs!C10
+C5  payback       =Inputs!C7/C4
+C6  LTV           =C4/Inputs!C8
+C7  LTV to CAC    =C6/Inputs!C7
+
+Base case: £10.28, 5.8, £171.33, 2.86x.
+Every number comes from an Inputs cell;
+no number is typed into a formula.</div>
+      </div>
+      <div class="step">
+        <p><strong>One change.</strong> Five minutes. From the base case, change one driver at a time. Which single changes clear the bar? For each, write who would have to make it happen.</p>
+        <div class="prompt-box good"><span class="label">★ Every single change that clears it</span>Price £28            LTV to CAC 3.93
+Cancellations 4%     LTV to CAC 4.28
+CAC £50              LTV to CAC 3.43
+Cost per box £11     LTV to CAC 3.41
+Marketing, any       never: stays 2.86
+
+Of all 162 combinations in the model,
+72 clear the bar.</div>
+      </div>
+      <div class="step">
+        <p><strong>Test a partner.</strong> Three minutes. Ask your partner why Cinderwell should not simply spend more on marketing. If they answer without mentioning what each subscriber is worth, show them the second question.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">Unit economics that flatter</span>LTV = price x 1 / cancel rate.
+CAC leaves out the agency fee.
+Payback uses revenue, not contribution.
+The 6% is the best month, not the average.
+
+LTV to CAC: well above 3. Approved?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Work out contribution per customer for a business you know. List which costs you counted as variable, and why.</li>
+      <li>Work out its CAC two ways: paid marketing only, and all marketing and sales cost. Write both next to each other.</li>
+      <li>Compute simple payback and LTV. Then write one reason each might be too high and one reason each might be too low.</li>
+      <li>Find a driver in your model that would probably move if another one did, the way CAC rises when spend rises. Session 5 tests drivers moving together.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Cinderwell's box sells for £24, with a 3% fee and £13 of costs per box. What is the contribution per subscriber per month?</p>
+      <button class="qopt" type="button">A · £24.00</button>
+      <button class="qopt" type="button">B · £10.28</button>
+      <button class="qopt" type="button">C · £11.00</button>
+      <button class="qopt" type="button">D · £6.00, after fixed costs per subscriber</button>
+      <p class="qwhy">Contribution takes away the costs that come with each box: £24 x (1 - 3%) - £13 = £10.28. Fixed costs are not per subscriber.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Raising marketing from £30,000 to £45,000 a month leaves LTV to CAC at 2.86. Why?</p>
+      <button class="qopt" type="button">A · The model has a bug in its marketing row</button>
+      <button class="qopt" type="button">B · Higher spend always lowers CAC</button>
+      <button class="qopt" type="button">C · LTV to CAC only uses fixed costs</button>
+      <button class="qopt" type="button">D · Spend changes how many subscribers are won, not what each costs to win or leaves each month</button>
+      <p class="qwhy">With CAC held at £60, more spend buys more of the same subscriber. Only price, costs, cancellations or CAC change the ratio.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Which statement about LTV is fair to both Skok and Gurley?</p>
+      <button class="qopt" type="button">A · LTV to CAC is a useful guide, but its inputs move together, so test it with drivers changed at once</button>
+      <button class="qopt" type="button">B · LTV is wrong and should never be used</button>
+      <button class="qopt" type="button">C · Any LTV to CAC above 3 proves a business is healthy</button>
+      <button class="qopt" type="button">D · LTV is only valid for software companies</button>
+      <p class="qwhy">Skok offers above 3 as a guideline; Gurley warns that the inputs are interdependent and the formula looks more certain than it is. Use it, and test it.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Recover CAC in 5-7 months for the best; anemic beyond 12; LTV to CAC higher than 3; only guidelines</span><span class="note">David Skok, SaaS Metrics 2.0, For Entrepreneurs, 2013. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">LTV's danger is its simplicity and certainty; its inputs are interdependent</span><span class="note">Bill Gurley, The Dangerous Seduction of the Lifetime Value (LTV) Formula, Above the Crowd, 4 September 2012</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Every number in the exercise and the five answers</span><span class="note">Calculated in the page from Cinderwell's drivers. A separate Python program and the starter workbook, recalculated in a spreadsheet app, give the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell, its bar and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Contribution</b><span>Price less fee less box cost.</span></div>
+      <div class="cheat-item"><b>CAC</b><span>All marketing / all new subscribers.</span></div>
+      <div class="cheat-item"><b>Payback</b><span>CAC / contribution, in months.</span></div>
+      <div class="cheat-item"><b>LTV</b><span>Contribution / monthly cancel rate.</span></div>
+      <div class="cheat-item"><b>LTV to CAC</b><span>A guide: Skok says above 3.</span></div>
+      <div class="cheat-item"><b>Spend</b><span>Buys more subscribers, not better ones.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Every answer today held the other drivers still. Session 5 moves them together: one switch for low, base and high cases, and a table that moves two drivers at once.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a3-revenue-from-cohorts.html">← Prev: Revenue from cohorts</a> &nbsp;·&nbsp; <a href="a5-scenarios-and-switches.html">Next: Scenarios and switches →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

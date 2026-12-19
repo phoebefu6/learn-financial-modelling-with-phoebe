@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Lay out a financial model so a stranger can follow it: every driver in one coloured input cell, one formula per row on one timeline, no numbers typed into formulas, and a unit on every line. Then trace Cinderwell&#x27;s workbook cell by cell.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="A layout a reader can follow - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 2 of 6. Lay out a financial model so a stranger can follow it: every driver in one coloured input cell, one formula per row on one timeline, no numbers typed into formulas, and a unit on every line. Then trace Cinderwell&#x27;s workbook cell by cell.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a2-a-layout-a-reader-can-follow.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A layout a reader can follow - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 2 of 6. Lay out a financial model so a stranger can follow it: every driver in one coloured input cell, one formula per row on one timeline, no numbers typed into formulas, and a unit on every line. Then trace Cinderwell&#x27;s workbook cell by cell.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · A layout a reader can follow - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 2 of 6</div>
+    <h1>A layout a <span class="accent">reader can follow</span></h1>
+    <p class="sub">Session 1 ended with a driver tree on paper. This session puts it into a spreadsheet that someone else can read, check and change without asking you. Two professional standards agree on most of the rules, and disagree on a few. Both sides are shown.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Inputs in one place, one formula per row, no typed numbers</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Trace the model</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">The example is still <strong>Cinderwell, a constructed plant-subscription business</strong>; the business, its workbook and its stories are made up for teaching. The FAST Standard, the ICAEW Financial Modelling Code and EuSpRIG are real, and were read on 19 December 2026. Five words carry the session. An <strong>input cell</strong> holds a number a person types, such as the price. A <strong>formula</strong> calculates a number from other cells. A <strong>hard-coded number</strong> is a number typed into a formula, such as =E11*0.03. The <strong>timeline</strong> is the row of months that every calculation shares. A <strong>check</strong> is a cell that compares two ways of getting the same number and says TRUE or FALSE.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with a model plan for a spreadsheet of your own: which sheets, every input with its unit and source, one timeline, one formula per calculation line, and the checks. You also leave having traced Cinderwell's revenue back to its inputs, and having seen what one typed number does.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers inputs in one place</span>
+      <h2>Every driver in one cell, all on one sheet</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Session 1's tree ended in eight drivers. Each one gets exactly one input cell, on one sheet, in one colour. Every formula that needs the number points to that cell. Change it once, and the whole model follows.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the Inputs sheet as a grid. The low, base and high columns E, F and G are shaded as input cells, and so is the scenario cell C4; column C, used by the model, is white because it holds formulas. A dial beside the grid points at C4. Right: four sheets in order, Inputs, Calculations, Outputs, with Checks apart, each with its ICAEW and FAST names.">
+        <defs>
+          <filter id="a2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2aA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a2aH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a2aI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a2aL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a2aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a2aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a2aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="40" width="312" height="20" fill="#DCEBE6"/><rect x="40" y="60" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="60" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="144" y="60" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="60" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="248" y="60" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="300" y="60" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="80" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="80" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="80" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="80" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="80" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="80" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="100" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="100" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="100" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="100" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="100" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="100" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="120" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="120" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="120" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="120" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="120" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="120" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="140" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="140" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="140" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="140" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="140" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="140" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="160" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="160" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="160" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="160" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="160" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="160" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="180" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="180" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="180" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="180" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="180" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="180" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="200" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="200" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="200" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="200" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="200" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="200" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="220" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="92" y="220" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="144" y="220" width="52" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="196" y="220" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="248" y="220" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="300" y="220" width="52" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="40" width="312" height="200" fill="none"/>
+          <g transform="translate(390 44) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#FFFFFF"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M398 70 L356 70" marker-end="url(#a2aAr)"/>
+          <rect x="540" y="40" width="300" height="46" rx="10" fill="#DBEEFB"/>
+          <path d="M690 90 L690 100" marker-end="url(#a2aAr)"/>
+          <rect x="540" y="104" width="300" height="46" rx="10" fill="#FFFFFF"/>
+          <path d="M690 154 L690 164" marker-end="url(#a2aAr)"/>
+          <rect x="540" y="168" width="300" height="46" rx="10" fill="#FFFFFF"/>
+          <rect x="540" y="232" width="300" height="46" rx="10" fill="#FFFFFF" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a2aA" x="40" y="28">THE INPUTS SHEET</text>
+        <text class="a2aS" x="118" y="258" text-anchor="middle">C: used by the model</text>
+        <text class="a2aS" x="274" y="258" text-anchor="middle">E, F, G: low, base, high</text>
+        <text class="a2aS" x="40" y="278">B: the driver. D: its unit. Rows 6 to 13: eight drivers.</text>
+        <text class="a2aL" x="425" y="140" text-anchor="middle">C4, the switch</text>
+        <text class="a2aS" x="425" y="156" text-anchor="middle">1 low, 2 base, 3 high</text>
+        <text class="a2aA" x="540" y="28">FOUR SHEETS, TWO VOCABULARIES</text>
+        <text class="a2aH" x="552" y="59.0">Inputs</text>
+        <text class="a2aI" x="552" y="75.0">ICAEW: inputs. FAST: Foundation</text>
+        <text class="a2aH" x="552" y="123.0">Calculations</text>
+        <text class="a2aS" x="552" y="139.0">ICAEW: calculations. FAST: Workings</text>
+        <text class="a2aH" x="552" y="187.0">Outputs</text>
+        <text class="a2aS" x="552" y="203.0">ICAEW: outputs. FAST: Presentation</text>
+        <text class="a2aH" x="552" y="251.0">Checks</text>
+        <text class="a2aS" x="552" y="267.0">FAST: Control. ICAEW: checks</text>
+        <text class="a2aN" x="40" y="306">Constructed Cinderwell workbook. Shaded: typed by a person, 28 input cells in all.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one sheet of inputs, one colour for every input cell</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>One cell for each driver, in one colour<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The ICAEW Financial Modelling Code, from the professional body for chartered accountants in England and Wales, asks you to "Create a unique location for each input value". If the price is typed in two places, one day someone changes only one of them.</p><p>Then make input cells easy to see. The Code says to distinguish them "using a defined cell fill colour", and not only a font colour. In Cinderwell's workbook every input cell is pale blue: 28 of them, all on the Inputs sheet. Any cell that is not blue holds a formula. A reader knows at a glance which numbers a person chose.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Low, base and high, side by side<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each driver has a row on the Inputs sheet. Columns E, F and G hold three typed values: low, base and high. Each column is a <strong>scenario</strong>: several drivers moved together to describe one possible future. Column C holds what the model uses. It is a formula that picks one of the three, so the model reads only column C.</p><pre class="fmd-code"><code>Inputs!C4   2                        scenario: 1 low, 2 base, 3 high
+Inputs!C8   =CHOOSE($C$4,E8,F8,G8)   cancellation rate the model uses
+Inputs!E8   8%     F8   6%     G8   4.5%     typed, blue</code></pre><p class="fmd-codenote">Change C4 to 3 and every driver in column C moves to its high value at once. Session 5 builds on this switch.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two vocabularies, and one open argument<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>ICAEW Code</th><th>FAST Standard</th><th>In Cinderwell</th></tr></thead>
+          <tbody>
+            <tr><td>inputs</td><td>Foundation</td><td>Inputs sheet</td></tr>
+            <tr><td>calculations</td><td>Workings</td><td>Calculations sheet</td></tr>
+            <tr><td>outputs</td><td>Presentation</td><td>Outputs sheet</td></tr>
+            <tr><td>checks</td><td>Control</td><td>Checks sheet</td></tr>
+          </tbody>
+        </table><p>The FAST Standard (version 02c, July 2019, free to use) groups sheets as "Foundation, Workings, Presentation, and Control". The ICAEW Code says "Segregate inputs (assumptions), calculations and outputs (results)". The ideas match closely, but the words differ: Foundation also covers timing flags, not only inputs. Use one set of words in your own model and say which.</p><p><strong>Range names</strong> are a real disagreement. A range name is a word, such as Price, that stands for a cell. FAST says "Do not use Excel Names", with some exceptions. The ICAEW Code says "Use clear range names where appropriate." Cinderwell's workbook uses plain cell references, which follows FAST. Either choice is defensible; write your rule down so everyone in the team uses the same one.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The price in three places.</strong> Cinderwell's first spreadsheet had £24 typed into the revenue row, into the LTV cell and into the investor summary. When the founder tested £26, the finance analyst changed the revenue row only. Revenue went up and LTV did not move, and the two pages of the pack disagreed. The rebuilt model has one price cell, Inputs C9, and every formula points at it. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers one formula per row, one timeline</span>
+      <h2>One formula per row, on one timeline</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The timeline is the row of months that every calculation shares. Cinderwell's runs across columns E to AB, month 1 to month 24, with the month numbers in row 3. Each line on the Calculations sheet is one formula, written once in column E and copied across. A reader who understands one cell understands the whole row.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grid of the Calculations sheet. Columns D for the 24-month total, then E to H for months 1 to 4, then AB for month 24. Rows: month, new subscribers, start of month, cancellations, end of month. The start-of-month row is shaded. Arrows run from each month&#x27;s end-of-month cell to the next month&#x27;s start-of-month cell.">
+        <defs>
+          <filter id="a2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2bL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a2bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a2bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a2bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="230" y="70" width="560" height="30" fill="#DCEBE6"/><rect x="230" y="100" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="310" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="390" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="470" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="550" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="630" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="710" y="100" width="80" height="30" fill="#F2FAF7" stroke-width="1.2"/><rect x="230" y="130" width="80" height="30" fill="#D1EDE4" stroke-width="1.2"/><rect x="310" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="390" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="550" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="630" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="710" y="130" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="230" y="160" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="310" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="390" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="470" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="550" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="630" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="710" y="160" width="80" height="30" fill="#DBEEFB" stroke-width="1.2"/><rect x="230" y="190" width="80" height="30" fill="#D1EDE4" stroke-width="1.2"/><rect x="310" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="390" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="550" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="630" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="710" y="190" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="230" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="310" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="390" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="550" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="630" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="710" y="220" width="80" height="30" fill="#FFFFFF" stroke-width="1.2"/><rect x="230" y="70" width="560" height="180" fill="none"/>
+          <path d="M362 226 L420 184" marker-end="url(#a2bAr)"/>
+          <path d="M442 226 L500 184" marker-end="url(#a2bAr)"/>
+          <path d="M522 226 L580 184" marker-end="url(#a2bAr)"/>
+        </g>
+        <text class="a2bS" x="40" y="46">column</text>
+        <text class="a2bS" x="40" y="62">month, from row 3</text>
+        <text class="a2bL" x="270" y="46" text-anchor="middle">D</text>
+        <text class="a2bL" x="350" y="46" text-anchor="middle">E</text>
+        <text class="a2bL" x="430" y="46" text-anchor="middle">F</text>
+        <text class="a2bL" x="510" y="46" text-anchor="middle">G</text>
+        <text class="a2bL" x="590" y="46" text-anchor="middle">H</text>
+        <text class="a2bL" x="670" y="46" text-anchor="middle">...</text>
+        <text class="a2bL" x="750" y="46" text-anchor="middle">AB</text>
+        <text class="a2bS" x="270" y="62" text-anchor="middle">total</text>
+        <text class="a2bS" x="350" y="62" text-anchor="middle">1</text>
+        <text class="a2bS" x="430" y="62" text-anchor="middle">2</text>
+        <text class="a2bS" x="510" y="62" text-anchor="middle">3</text>
+        <text class="a2bS" x="590" y="62" text-anchor="middle">4</text>
+        <text class="a2bS" x="670" y="62" text-anchor="middle">...</text>
+        <text class="a2bS" x="750" y="62" text-anchor="middle">24</text>
+        <text class="a2bL" x="40" y="119">3  Month</text>
+        <text class="a2bS" x="176" y="119">number</text>
+        <text class="a2bL" x="40" y="149">5  New subscribers</text>
+        <text class="a2bS" x="176" y="149">people</text>
+        <text class="a2bL" x="40" y="179">6  Start of month</text>
+        <text class="a2bS" x="176" y="179">people</text>
+        <text class="a2bL" x="40" y="209">7  Cancellations</text>
+        <text class="a2bS" x="176" y="209">people</text>
+        <text class="a2bL" x="40" y="239">9  End of month</text>
+        <text class="a2bS" x="176" y="239">people</text>
+        <text class="a2bL" x="230" y="278">E6   =IF(E$3=1,0,D9)</text>
+        <text class="a2bS" x="420" y="278">month 1 starts at 0</text>
+        <text class="a2bL" x="230" y="296">F6   =IF(F$3=1,0,E9)</text>
+        <text class="a2bS" x="420" y="296">month 2 on: last month's end</text>
+        <text class="a2bN" x="40" y="318">Constructed Cinderwell workbook. Shaded row: one formula in all 24 months, first month included.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the end of one month is the start of the next, by one formula</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The same formula all the way across<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The FAST Standard's rule 3.02-01 is short: "Formulas must be consistent". It calls this "one of only a few universally accepted principles of good modelling." The ICAEW Code agrees: "Make formulas strictly consistent across formula blocks, so the formula can be copied and pasted across the block."</p><p>Cinderwell's Calculations sheet has 13 lines. Each is one formula, copied across 24 monthly columns, with a 24-month total in column D. To check a line, a reader reads one cell, not 24.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The first month needs no special formula<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Month 1 has no previous month, so it is tempting to type 0 there and start the formula in month 2. Then the row holds two kinds of cell. The trick is to ask the timeline: if this is month 1, start at 0; if not, take last month's end.</p><pre class="fmd-code"><code>E3   1          F3   =E3+1         the timeline, row 3
+E5   =Inputs!$C$6/Inputs!$C$7     new subscribers, people
+E6   =IF(E$3=1,0,D9)              start of month, people
+E7   =E6*Inputs!$C$8              cancellations, people
+E9   =E6-E7+E5                    end of month, people</code></pre><p class="fmd-codenote">The $ in E$3 keeps row 3 when the formula is copied: in F6 it becomes =IF(F$3=1,0,E9). The $C$6 keeps the input cell fixed.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The money lines, and one time ruler<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The money lines follow the same pattern. Every one reads the subscriber line or an input cell, never a typed number.</p><pre class="fmd-code"><code>E11  =E9*Inputs!$C$9           revenue, £
+E12  =E11*Inputs!$C$11         payment fees, £
+E13  =E9*Inputs!$C$10          box costs, £
+E14  =E11-E12-E13              contribution, £
+E16  =Inputs!$C$6              marketing spend, £
+E17  =Inputs!$C$12             fixed costs, £
+E18  =E14-E16-E17              cash flow, £
+E20  =IF(E$3=1,Inputs!$C$13,D21)   cash at start of month, £
+E21  =E20+E18                  cash at end of month, £</code></pre><p>FAST rule 1.01-03 says "Maintain a consistent time ruler throughout the model": "each worksheet in the model should have an identical time axis." The ICAEW Code says "Display time periods horizontally." If one sheet ran in months and another in quarters, every link between them would need a conversion, and each conversion is a place to go wrong.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The month that was different.</strong> In Cinderwell's first version, month 1 of new subscribers was typed as 500, and months 2 to 24 used the formula. When the board asked about a CAC of £50, the formula months showed 600 new subscribers and month 1 still showed 500. Nobody noticed for a week, because the first column looked like the others. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers no typed numbers, a unit on every line</span>
+      <h2>No numbers typed into formulas, and a unit on every line</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A hard-coded number gives the right answer today and the wrong one on the day the number changes, with no sign that anything is wrong. The same goes for a number typed over a formula. A unit on every line, such as £ per month or people, tells the reader what each number means.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a bar chart of month-1 revenue in Calculations E11 for the low, base and high cases. The formula gives 9,600, 12,000 and 15,600 pounds; the typed 12,000 stays at 12,000 in every case, so it is only right in the base case. Right: row 11 in the high case, with the first cell shown as wrong, and six check lights on the Checks sheet that all still say TRUE.">
+        <defs>
+          <filter id="a2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2cA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a2cL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a2cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a2cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a2cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a2cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="130" width="38" height="90" rx="6" fill="#D1EDE4"/>
+          <rect x="104" y="108" width="38" height="112" rx="6" fill="#FEF2F2"/>
+          <rect x="180" y="108" width="38" height="112" rx="6" fill="#D1EDE4"/>
+          <rect x="224" y="108" width="38" height="112" rx="6" fill="#FEF2F2"/>
+          <rect x="300" y="74" width="38" height="146" rx="6" fill="#D1EDE4"/>
+          <rect x="344" y="108" width="38" height="112" rx="6" fill="#FEF2F2"/>
+          <path d="M50 222 L420 222" fill="none"/>
+          <rect x="60" y="258" width="16" height="12" rx="6" fill="#D1EDE4"/>
+          <rect x="180" y="258" width="16" height="12" rx="6" fill="#FEF2F2"/>
+          <rect x="470" y="44" width="368" height="24" fill="#DCEBE6"/><rect x="470" y="68" width="46" height="24" fill="#FEF2F2" stroke-width="1.2"/><rect x="516" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="562" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="608" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="654" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="700" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="746" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="792" y="68" width="46" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="44" width="368" height="48" fill="none"/>
+          <circle cx="480" cy="190" r="7" fill="#065F46"/>
+          <circle cx="504" cy="190" r="7" fill="#065F46"/>
+          <circle cx="528" cy="190" r="7" fill="#065F46"/>
+          <circle cx="552" cy="190" r="7" fill="#065F46"/>
+          <circle cx="576" cy="190" r="7" fill="#065F46"/>
+          <circle cx="600" cy="190" r="7" fill="#065F46"/>
+        </g>
+        <text class="a2cA" x="40" y="30">MONTH-1 REVENUE IN CALCULATIONS E11, £</text>
+        <text class="a2cS" x="79" y="124" text-anchor="middle">£9,600</text>
+        <text class="a2cS" x="123" y="102" text-anchor="middle">£12,000</text>
+        <text class="a2cL" x="101" y="240" text-anchor="middle">Low</text>
+        <text class="a2cS" x="199" y="102" text-anchor="middle">£12,000</text>
+        <text class="a2cS" x="243" y="102" text-anchor="middle">£12,000</text>
+        <text class="a2cL" x="221" y="240" text-anchor="middle">Base</text>
+        <text class="a2cS" x="319" y="68" text-anchor="middle">£15,600</text>
+        <text class="a2cS" x="363" y="102" text-anchor="middle">£12,000</text>
+        <text class="a2cL" x="341" y="240" text-anchor="middle">High</text>
+        <text class="a2cS" x="82" y="268">the formula</text>
+        <text class="a2cS" x="202" y="268">£12,000 typed over it</text>
+        <text class="a2cA" x="470" y="30">ROW 11, REVENUE, IN THE HIGH CASE</text>
+        <text class="a2cS" x="470" y="112">E11 holds a typed £12,000; the formula gives £15,600</text>
+        <text class="a2cR" x="470" y="130">row check: 1 typed number, 23 formulas</text>
+        <text class="a2cL" x="470" y="170">Checks sheet: all six still say TRUE</text>
+        <text class="a2cS" x="470" y="222">No check compares row 11 with its own formula,</text>
+        <text class="a2cS" x="470" y="238">so only a row check or a reader finds it.</text>
+        <text class="a2cN" x="40" y="296">Constructed. High case, 24-month revenue: £3,395,961 with the typed cell, £3,399,561 by formula.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a typed number is right in one case and silent in the others</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What counts as hard-coded<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The ICAEW Code defines hardcoding as "Fixed values embedded into a formula", and says it "should never be used for values that could foreseeably change during the life of the model". FAST rule 3.04-01 says "Do not write formulas with embedded constants", except when they are universal, such as 12 months in a year.</p><p>Cinderwell's payment fees are =E11*Inputs!$C$11, not =E11*0.03. Both give the same answer today. Only the first follows the fee when the payment provider changes it. A number typed over a formula is the same mistake in a different form: the cell looks like its neighbours and has stopped calculating. The exercise below shows it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>A unit on every line<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>FAST rule 3.05-04 says "Include a units designator on all line items", and adds that "a missing unit is something that needs attention." The ICAEW Code says "Label each value or set of values with the unit that applies to them."</p><p>Cinderwell's Inputs sheet has a unit column: £ per month, £ per new subscriber, share of subscribers per month. The Calculations sheet has one in column C: people or £. Units catch a common mistake before it happens. Is 18,000 of fixed costs a month or a year? The label says £ per month. Session 6 shows what goes wrong when a yearly number is used as a monthly one.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Spreadsheet hygiene beyond the model<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The rules in this session are about the layout of a financial model. Wider spreadsheet skills, such as lookups, data types, and the research on how often spreadsheets contain errors, are in <a href="https://phoebefu6.github.io/learn-excel-sheets-with-phoebe/">Excel &amp; Sheets</a>. One habit from there matters here: when a number looks wrong, click the cell and read the formula before you trust the number. Session 6 turns that habit into a review.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A cut-and-paste error.</strong> EuSpRIG, a group founded in 1999 that collects research and real cases of spreadsheet risk, lists TransAlta in June 2003. The company took a US$24 million charge to earnings after a bidding mistake. Its chief executive called it "literally a cut-and-paste error in an Excel spreadsheet", one the company "did not detect". A layout where each row holds one formula, and every number has one home, gives a pasted value fewer places to hide.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Trace the model</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use the live Cinderwell workbook below. Trace one number back to its inputs, break one cell on purpose and watch who notices, then find the same things in the starter workbook. Finish with a model plan for a spreadsheet of your own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: trace E11 back to its inputs, type a number over it and switch the scenario, find the same layout in the starter workbook, and write a model plan of your own.">
+        <defs>
+          <filter id="a2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a2dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a2dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a2dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="40" width="120" height="18" fill="#DCEBE6"/><rect x="40" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="70" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="100" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="58" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="40" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="70" y="76" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="100" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="70" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="100" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="40" width="120" height="72" fill="none"/>
+          <path d="M104 78 L128 62" marker-end="url(#a2dAr)"/>
+          <path d="M174 78 L214 78" marker-end="url(#a2dAr)"/>
+          <rect x="226" y="40" width="120" height="18" fill="#DCEBE6"/><rect x="226" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="256" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="286" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="316" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="226" y="76" width="30" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="256" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="286" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="316" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="226" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="256" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="286" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="316" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="226" y="40" width="120" height="72" fill="none"/>
+          <g transform="translate(354 40) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#FFFFFF"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M436 78 L476 78" marker-end="url(#a2dAr)"/>
+          <rect x="488" y="30" width="130" height="84" rx="8" fill="#FFFFFF"/><path d="M488 48 L618 48"/><circle cx="499" cy="39" r="2"/><circle cx="508" cy="39" r="2"/>
+          <rect x="502" y="62" width="40" height="14" rx="6" fill="#DBEEFB"/>
+          <rect x="548" y="62" width="56" height="14" rx="6" fill="#D1EDE4"/>
+          <rect x="502" y="84" width="102" height="14" rx="6" fill="#F2FAF7"/>
+          <path d="M632 78 L664 78" marker-end="url(#a2dAr)"/>
+          <path d="M676 34 L724 34 L740 50 L740 118 L676 118 Z" fill="#DBEEFB"/><path d="M724 34 L724 50 L740 50"/><path d="M688 64 L728 64" stroke="#46605A" stroke-width="1.4"/><path d="M688 77 L714 77" stroke="#46605A" stroke-width="1.4"/><path d="M688 90 L728 90" stroke="#46605A" stroke-width="1.4"/><path d="M688 103 L714 103" stroke="#46605A" stroke-width="1.4"/>
+          <g transform="translate(760 50) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+        </g>
+        <text class="a2dL" x="100" y="156" text-anchor="middle">Trace E11</text>
+        <text class="a2dS" x="100" y="174" text-anchor="middle">6 min</text>
+        <text class="a2dL" x="300" y="156" text-anchor="middle">Type over it</text>
+        <text class="a2dS" x="300" y="174" text-anchor="middle">6 min</text>
+        <text class="a2dL" x="553" y="156" text-anchor="middle">Find it in the starter</text>
+        <text class="a2dS" x="553" y="174" text-anchor="middle">5 min</text>
+        <text class="a2dL" x="764" y="156" text-anchor="middle">Your model plan</text>
+        <text class="a2dS" x="764" y="174" text-anchor="middle">5 min</text>
+        <text class="a2dN" x="30" y="222">A layout is good when a stranger can trace any number back to the cell a person typed.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - trace it, break it, find it, plan your own</figcaption>
+    </figure>
+
+    <div id="fmd-bench" data-mode="trace"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Trace E11.</strong> Six minutes. In the exercise above, the Calculations tab is open and E11, revenue in month 1, is selected. Read its formula in the bar under the grid. Click the cells it uses, one by one, until you reach blue input cells on the Inputs tab. Write the chain on paper. Then press <em>High</em> in the scenario row and note which cells on your chain move.</p>
+        <div class="prompt-box good"><span class="label">★ The chain, after you have tried</span>Calculations E11  =E9*Inputs!$C$9        £12,000
+  E9   =E6-E7+E5    end of month 1       500
+    E5 =Inputs!$C$6/Inputs!$C$7          500
+    E6 =IF(E$3=1,0,D9)  month 1: 0       0
+  Inputs C9  =CHOOSE($C$4,E9,F9,G9)      £24
+    C4 = 2, so it takes F9, typed £24
+    C6 / C7: £30,000 / £60
+
+High: C7 becomes £50 and C9 £26, so
+E5 = 600 and E11 = 600 x £26 = £15,600</div>
+      </div>
+      <div class="step">
+        <p><strong>Type over it.</strong> Six minutes. Go back to <em>Base</em>. Press <em>Type £12,000 over Calculations E11</em> and look for any change. Then press <em>High</em>. Read E11, the line under the formula bar, and the 24-month total in column D. Open the <em>Checks</em> tab. Then press <em>Put the formula back in E11</em>.</p>
+        <div class="prompt-box good"><span class="label">★ What you should have seen, after you have tried</span>Base   nothing changes: the formula gives
+       £12,000 too, so the typed cell hides
+High   E11 stays £12,000; the formula would
+       give £15,600
+       Row 11: 1 typed number, 23 formulas
+       24-month revenue £3,395,961,
+       not £3,399,561
+Checks all still TRUE: none of them
+       compares row 11 with its formula.
+       Only the row check, or a reader
+       clicking the cell, finds it.</div>
+      </div>
+      <div class="step">
+        <p><strong>Find it in the starter.</strong> Five minutes. Open <code>cinderwell-model.xlsx</code> from <a href="https://github.com/phoebefu6/learn-financial-modelling-with-phoebe/tree/main/starter">the starter</a> in Excel, Google Sheets or Numbers. Find the switch, the input colour, the unit columns and the checks. On paper: sketch the four sheets and mark where each driver lives.</p>
+        <div class="prompt-box good"><span class="label">★ Where they are, after you have tried</span>Inputs C4      the scenario switch: 1, 2 or 3
+Inputs C6:C13  =CHOOSE($C$4,E..,F..,G..)
+Inputs E:G     low, base, high: blue fill
+Inputs D       the unit of each driver
+Calculations   row 3 months 1 to 24, E to AB;
+               column C the unit; D the total
+Checks C4:C8   five checks; C10 =AND(C4:C8)
+               is the master check: one cell
+               that says TRUE only if all do</div>
+      </div>
+      <div class="step">
+        <p><strong>Your model plan.</strong> Five minutes. Take the driver tree you drew in session 1 for your own decision. Write a one-page plan before you open a spreadsheet: the sheets, each input with its unit and source, the timeline, each calculation line with its unit, the outputs and at least two checks. Compare it with Cinderwell's.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's model plan</span>Sheets    Inputs, Calculations, Outputs, Checks
+Inputs    8 drivers x low, base, high, blue;
+          C4 picks the case; unit on each
+Timeline  months 1 to 24, columns E to AB,
+          month numbers in row 3, every sheet
+Lines     13, one formula each, copied across:
+          new, start, cancel, end (people);
+          revenue ... cash at end (£)
+Outputs   contribution, payback, LTV, LTV to
+          CAC, lowest cash, verdict
+Checks    cohort formula, cash-flow total,
+          cash tie, switch 1 to 3, rate 0 to 1</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A layout nobody can follow</span>Revenue: =E9*24, the price typed in.
+Month 1 typed as 500; a formula from month 2.
+The price also typed in the summary.
+Fixed costs 18,000: a month or a year?
+Months on one sheet, quarters on another.
+
+Which number do you change to test £26?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Open a spreadsheet you use at work. Count the input cells, and mark the ones that are not coloured or are typed in more than one place.</li>
+      <li>Pick one calculation row. Check whether every month holds the same formula, including the first. If not, rewrite it with the first-month trick.</li>
+      <li>Search the formulas for typed numbers. For each one, decide whether it is universal, like 12, or could change, like a fee. Move the second kind to the inputs.</li>
+      <li>Add a unit to every line that lacks one. Session 3 builds the subscriber line, and it needs people, not just numbers.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A colleague writes Cinderwell's payment fees as =E11*0.03. Today the answer is right. What is the best response?</p>
+      <button class="qopt" type="button">A · Leave it, because the answer is right today</button>
+      <button class="qopt" type="button">B · Add a cell comment that explains the 0.03</button>
+      <button class="qopt" type="button">C · Move 3% to an input cell and point the formula at it</button>
+      <button class="qopt" type="button">D · Colour the formula cell blue so readers notice it</button>
+      <p class="qwhy">The fee could change during the model's life, so both standards say it belongs in an input cell. A comment does not make the formula follow a new fee, and blue would wrongly mark a formula as an input.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Someone typed £12,000 over Calculations E11. In the high case every check on the Checks sheet still says TRUE. What does that show?</p>
+      <button class="qopt" type="button">A · A check only catches what it compares, and none compares row 11 with its formula</button>
+      <button class="qopt" type="button">B · The typed number must be right, because the checks pass</button>
+      <button class="qopt" type="button">C · The Checks sheet is broken and should be deleted</button>
+      <button class="qopt" type="button">D · Typed numbers only matter in the base case</button>
+      <p class="qwhy">Checks test specific equalities. A row-consistency test, or a reader clicking the cell, finds a typed number; a TRUE on the Checks sheet does not prove there is none.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Your team is deciding whether to use range names such as Price. What is a fair reading of the two standards?</p>
+      <button class="qopt" type="button">A · Both standards require range names in every model</button>
+      <button class="qopt" type="button">B · Both standards ban range names in every model</button>
+      <button class="qopt" type="button">C · Only ICAEW has a view on range names, so follow it</button>
+      <button class="qopt" type="button">D · They disagree, so choose one rule and write it down</button>
+      <p class="qwhy">FAST says do not use Excel names, with some exceptions; the ICAEW Code says use clear range names where appropriate. Either is defensible. What matters is one written rule that the whole team follows.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Unique location for each input; fill colour for input cells; segregate inputs, calculations, outputs; strictly consistent formulas; hardcoding defined; units labels; range names where appropriate</span><span class="note">ICAEW Financial Modelling Code, launched late 2018; the PDF served is the 2024 printing. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Foundation, Workings, Presentation, Control; 3.02-01 consistent formulas; 3.04-01 no embedded constants; 3.05-04 units designator; 1.01-03 one time ruler; 3.03-08 no Excel names</span><span class="note">FAST Standard 02c, July 2019, CC BY 4.0. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">TransAlta, June 2003, US$24 million, a cut-and-paste error</span><span class="note">EuSpRIG horror stories list, item NS10. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Every cell, formula and number in the exercise</span><span class="note">The starter workbook, cinderwell-model.xlsx, recalculated in the page; the same formulas in Excel, Google Sheets and Numbers</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell, its workbook and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>One home per input</b><span>Each driver in one cell.</span></div>
+      <div class="cheat-item"><b>Fill colour</b><span>Every input cell, one colour.</span></div>
+      <div class="cheat-item"><b>One formula per row</b><span>Written once, copied across.</span></div>
+      <div class="cheat-item"><b>First month</b><span>=IF(E$3=1,0,D9), no special cell.</span></div>
+      <div class="cheat-item"><b>No typed numbers</b><span>Only universal ones, like 12.</span></div>
+      <div class="cheat-item"><b>Units</b><span>On every line, inputs and calculations.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The layout is in place. Session 3 builds the most important line in it, subscribers, from cohorts: the people who joined in each month, stacked up, and the trap in turning a yearly cancellation rate into a monthly one.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a1-what-the-model-is-for.html">← Prev: What the model is for, and the driver tree</a> &nbsp;·&nbsp; <a href="a3-revenue-from-cohorts.html">Next: Revenue from cohorts →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

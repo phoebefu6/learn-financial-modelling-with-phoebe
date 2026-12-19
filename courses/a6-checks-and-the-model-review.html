@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Build checks that can say FALSE, and learn what a review finds that checks cannot. Then review a copy of Cinderwell&#x27;s model with six planted mistakes, every one of them hidden behind checks that all say TRUE.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Checks and the model review - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 6 of 6. Build checks that can say FALSE, and learn what a review finds that checks cannot. Then review a copy of Cinderwell&#x27;s model with six planted mistakes, every one of them hidden behind checks that all say TRUE.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a6-checks-and-the-model-review.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checks and the model review - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 6 of 6. Build checks that can say FALSE, and learn what a review finds that checks cannot. Then review a copy of Cinderwell&#x27;s model with six planted mistakes, every one of them hidden behind checks that all say TRUE.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 6 · Checks and the model review - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 6 of 6</div>
+    <h1>Checks and the <span class="accent">model review</span></h1>
+    <p class="sub">Session 5 ran three cases through one set of formulas, so one wrong formula is wrong in all three. This session adds checks that can catch some mistakes, and a review routine for the ones no check will catch.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Checks that can fail, what a review finds, a routine</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Review the planted copy</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">The example is still <strong>Cinderwell, a constructed plant-subscription business</strong>; its numbers, its workbook and its stories are made up for teaching. The ICAEW Code, the JPMorgan task force report and the other sources quoted here are real, and were read on 19 December 2026. A <strong>check</strong> is a cell that compares two ways of getting the same number and says TRUE or FALSE. A <strong>review</strong> is a second person reading the model to find what is wrong before anyone relies on it.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with Cinderwell's five checks and the question that tests each one, a review routine of four moves, your result on the planted copy, and a review note for a model of your own.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers checks that can fail</span>
+      <h2>Checks that can fail</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A check works out the same number by two routes and compares them. If they agree, it says TRUE. If a formula breaks one route, it says FALSE. A check is worth exactly as much as the mistakes that could make it FALSE.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Part of the Calculations sheet: rows 14, 16, 17 and 18, with the 24-month totals in column D. One route takes contribution minus marketing minus fixed costs; the other is the cash flow total, the sum of 24 monthly cash flows. Both arrows meet at Checks C5, which says TRUE when they agree. Five check lights then feed the master check in C10.">
+        <defs>
+          <filter id="a6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6aA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a6aH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a6aI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a6aL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a6aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a6aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a6aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="174" y="64" width="220" height="24" fill="#DCEBE6"/><rect x="174" y="88" width="44" height="24" fill="#D1EDE4" stroke-width="1.2"/><rect x="218" y="88" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="88" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="306" y="88" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="350" y="88" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="174" y="112" width="44" height="24" fill="#D1EDE4" stroke-width="1.2"/><rect x="218" y="112" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="112" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="306" y="112" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="350" y="112" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="174" y="136" width="44" height="24" fill="#D1EDE4" stroke-width="1.2"/><rect x="218" y="136" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="136" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="306" y="136" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="350" y="136" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="174" y="160" width="44" height="24" fill="#D1EDE4" stroke-width="1.2"/><rect x="218" y="160" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="160" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="306" y="160" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="350" y="160" width="44" height="24" fill="#FFFFFF" stroke-width="1.2"/><rect x="174" y="64" width="220" height="120" fill="none"/>
+          <path d="M196 60 L196 50 L560 50 L560 106" fill="none" marker-end="url(#a6aAr)"/>
+          <path d="M196 188 L196 214 L560 214 L560 168" fill="none" marker-end="url(#a6aAr)"/>
+          <rect x="470" y="110" width="180" height="54" rx="10" fill="#DBEEFB"/>
+          <path d="M654 137 L698 137" marker-end="url(#a6aAr)"/>
+          <circle cx="716" cy="97" r="7" fill="#065F46"/>
+          <circle cx="716" cy="117" r="7" fill="#065F46"/>
+          <circle cx="716" cy="137" r="7" fill="#065F46"/>
+          <circle cx="716" cy="157" r="7" fill="#065F46"/>
+          <circle cx="716" cy="177" r="7" fill="#065F46"/>
+          <path d="M734 137 L760 137" marker-end="url(#a6aAr)"/>
+          <rect x="764" y="110" width="90" height="54" rx="10" fill="#D1EDE4"/>
+        </g>
+        <text class="a6aA" x="40" y="24">CALCULATIONS: TOTALS IN COLUMN D</text>
+        <text class="a6aS" x="40" y="104">Contribution</text>
+        <text class="a6aS" x="40" y="128">Marketing</text>
+        <text class="a6aS" x="40" y="152">Fixed costs</text>
+        <text class="a6aS" x="40" y="176">Cash flow</text>
+        <text class="a6aS" x="130" y="104">row 14</text>
+        <text class="a6aS" x="130" y="128">row 16</text>
+        <text class="a6aS" x="130" y="152">row 17</text>
+        <text class="a6aS" x="130" y="176">row 18</text>
+        <text class="a6aL" x="330" y="42">route 1: D14 - D16 - D17</text>
+        <text class="a6aL" x="330" y="232">route 2: D18, the sum of 24 cash flows</text>
+        <text class="a6aH" x="482" y="133.0">Checks C5</text>
+        <text class="a6aI" x="482" y="149.0">TRUE if they agree</text>
+        <text class="a6aS" x="716" y="210" text-anchor="middle">C4 to C8</text>
+        <text class="a6aH" x="776" y="133.0">C10</text>
+        <text class="a6aI" x="776" y="149.0">master</text>
+        <text class="a6aL" x="40" y="268">Ask of every check: what would make it FALSE?</text>
+        <text class="a6aN" x="40" y="304">Constructed Cinderwell workbook. Formulas as in the starter.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two routes to one number meet in a check</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Equality checks, and one master check<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The ICAEW Code asks modellers to "Include an equality check for each set of values that are calculated separately but ought to be equal". It adds: "A master check tests whether any checks in the model are in breach and alerts the user if any are."</p><p>Cinderwell has five checks and a master. Three are equality checks: subscribers against a formula for the whole cohort stack, the cash-flow total against its parts, and month-24 cash against the start plus every cash flow. Two test that inputs make sense: the scenario switch is 1, 2 or 3, and the cancellation rate is between 0 and 1.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The checks, as written<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <pre class="fmd-code"><code>C4   =ABS(Calculations!AB9-Inputs!C6/Inputs!C7*(1-(1-Inputs!C8)^Calculations!AB3)/Inputs!C8)&lt;0.001
+C5   =ABS(Calculations!D18-(Calculations!D14-Calculations!D16-Calculations!D17))&lt;0.01
+C6   =ABS(Calculations!AB21-(Inputs!C13+Calculations!D18))&lt;0.01
+C7   =OR(Inputs!C4=1,Inputs!C4=2,Inputs!C4=3)
+C8   =AND(Inputs!C8&gt;0,Inputs!C8&lt;1)
+C10  =AND(C4:C8)</code></pre><p class="fmd-codenote">The Checks sheet of the starter workbook. ABS(...) < 0.01 allows for tiny rounding differences.</p><p>Each equality check has a number from the model on one side and a separate route to it on the other. C10 is TRUE only if all five are TRUE.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The test of a check: what makes it FALSE?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Go through them. C4 turns FALSE if anyone types over a subscriber number in Calculations row 9. C5 turns FALSE if the cash-flow formula in row 18 stops matching contribution minus marketing minus fixed costs. C6 turns FALSE if a cash cell is typed over. C7 turns FALSE if someone types 4 into the switch. C8 turns FALSE if the rate is entered as 6 instead of 6%.</p><p>If you cannot name anything that would make a check FALSE, it is not a check. It is a cell that always says TRUE.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The check that went FALSE.</strong> The operations manager wanted month 5 to match the billing system, and typed a subscriber number over Calculations row 9. The master check on Cinderwell's Checks sheet turned FALSE at once. The finance analyst followed it to C4, the cohort check, and found the typed cell in minutes. The typed number was put back as a formula, and the difference went into a note on the Inputs sheet. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers what a review finds</span>
+      <h2>What a review finds that checks do not</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A check compares two routes. If both routes use the same wrong idea, they agree, and the check says TRUE. Only a person reading the formula against what it was meant to do can find that kind of mistake.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bars for an old rate and a new rate of similar length. Their average is a bar between them; their sum is a bar twice as long. Below, the change divided by the average gives a bar, and the change divided by the sum gives a bar half as long, marked red.">
+        <defs>
+          <filter id="a6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6bA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a6bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a6bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a6bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a6bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="190" y="48" width="200" height="22" rx="6" fill="#D1EDE4"/>
+          <rect x="190" y="78" width="240" height="22" rx="6" fill="#D1EDE4"/>
+          <rect x="190" y="118" width="220" height="22" rx="6" fill="#DBEEFB"/>
+          <rect x="190" y="148" width="440" height="22" rx="6" fill="#FEF2F2"/>
+          <path d="M30 188 L850 188" fill="none" stroke-dasharray="6 5"/>
+          <rect x="190" y="208" width="240" height="22" rx="6" fill="#DBEEFB"/>
+          <rect x="190" y="238" width="120" height="22" rx="6" fill="#FEF2F2"/>
+        </g>
+        <text class="a6bA" x="40" y="30">THE SAME CHANGE, DIVIDED TWO WAYS</text>
+        <text class="a6bS" x="40" y="63">old rate</text>
+        <text class="a6bS" x="40" y="93">new rate</text>
+        <text class="a6bS" x="444" y="93">the change: new minus old</text>
+        <text class="a6bS" x="40" y="133">their average</text>
+        <text class="a6bS" x="424" y="133">what the modeller intended</text>
+        <text class="a6bS" x="40" y="163">their sum</text>
+        <text class="a6bS" x="644" y="163">what the sheet used</text>
+        <text class="a6bS" x="40" y="223">change / average</text>
+        <text class="a6bS" x="40" y="253">change / sum</text>
+        <text class="a6bR" x="324" y="253">half the size: volatility looks smaller</text>
+        <text class="a6bN" x="40" y="288">Drawn from the task force report, 16 January 2013, printed p.128. Bar lengths only illustrate.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - divide by the sum instead of the average, and the answer halves</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Copied by hand, divided by the wrong number<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In 2012 JPMorgan Chase had large losses in its Chief Investment Office (CIO). Its own management task force reported on 16 January 2013. A new value-at-risk model, a measure of how much the trades could lose, "operated through a series of Excel spreadsheets", completed "by a process of copying and pasting data from one spreadsheet to another" (printed p.124).</p><p>One step subtracted an old rate from a new one, then "divided by their sum instead of their average, as the modeler had intended" (printed p.128). The report says this "likely" muted volatility "by a factor of two", which lowered the measured risk.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why a check would agree with it<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Dividing by the sum is a formula that does what it says, every time. Two routes built on the same formula agree with each other. Only the comparison between the formula and the intention finds it: the modeller meant the average.</p><p>That is the first move of every review: read each formula against its label. If a row is called "average", its formula must divide by the count.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How common are spreadsheet errors?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Studies differ. Ray Panko's review (1998, revised 2008) reports errors in 88% of 113 field-audited spreadsheets, with the caveat that several studies counted only major errors. <a href="https://phoebefu6.github.io/learn-excel-sheets-with-phoebe/">Excel &amp; Sheets</a> covers that research and its limits.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The question nobody could answer.</strong> The JPMorgan report adds: "It also remains unclear when this error was introduced in the calculation" (printed p.129). Nobody had written down when the sheet was last reviewed, or what was checked. A review that leaves a dated note, saying what was read and what was changed, answers that question for the next person.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers a review routine</span>
+      <h2>A review routine: four moves, in proportion to risk</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A review is a set of moves done in the same order every time, so nothing depends on luck. Read, switch, trace, test the checks. How deep you go depends on what the model decides.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person reads a spreadsheet and asks what would make a check FALSE. Arrows from the spreadsheet lead to four moves: read each formula against its label; switch the scenario and watch what moves; trace each total to its range; ask what makes each check FALSE.">
+        <defs>
+          <filter id="a6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6cH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a6cI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a6cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a6cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a6cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 40 L220 40 Q230 40 230 50 L230 86 Q230 96 220 96 L68 96 L50 110 L52 96 L40 96 Q30 96 30 86 L30 50 Q30 40 40 40 Z" fill="#FFFFFF"/>
+          <g transform="translate(60 120) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+          <path d="M116 152 L246 152" marker-end="url(#a6cAr)"/>
+          <rect x="250" y="60" width="240" height="22" fill="#DCEBE6"/><rect x="250" y="82" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="82" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="82" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="82" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="410" y="82" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="82" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="104" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="104" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="104" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="104" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="410" y="104" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="104" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="126" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="126" width="40" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="330" y="126" width="40" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="370" y="126" width="40" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="410" y="126" width="40" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="450" y="126" width="40" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="250" y="148" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="148" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="148" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="148" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="410" y="148" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="148" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="170" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="170" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="170" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="170" width="40" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="410" y="170" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="170" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="192" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="192" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="192" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="192" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="410" y="192" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="192" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="214" width="40" height="22" fill="#F2FAF7" stroke-width="1.2"/><rect x="290" y="214" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="330" y="214" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="370" y="214" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="410" y="214" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="214" width="40" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="250" y="60" width="240" height="176" fill="none"/>
+          <path d="M494 142 L588 68" marker-end="url(#a6cAr)"/>
+          <path d="M494 146 L588 126" marker-end="url(#a6cAr)"/>
+          <path d="M494 150 L588 184" marker-end="url(#a6cAr)"/>
+          <path d="M494 154 L588 242" marker-end="url(#a6cAr)"/>
+          <rect x="592" y="40" width="258" height="50" rx="10" fill="#FFFFFF"/>
+          <rect x="592" y="100" width="258" height="50" rx="10" fill="#FFFFFF"/>
+          <rect x="592" y="160" width="258" height="50" rx="10" fill="#FFFFFF"/>
+          <rect x="592" y="220" width="258" height="50" rx="10" fill="#DBEEFB"/>
+        </g>
+        <text class="a6cI" x="42" y="64.5">What would make this check</text>
+        <text class="a6cI" x="42" y="79.5">FALSE?</text>
+        <text class="a6cS" x="82" y="208" text-anchor="middle">the reviewer</text>
+        <text class="a6cS" x="370" y="256" text-anchor="middle">the model under review</text>
+        <text class="a6cH" x="604" y="60.5">1 Read each formula against its</text>
+        <text class="a6cH" x="604" y="76.5">label</text>
+        <text class="a6cH" x="604" y="120.5">2 Switch the scenario; watch what</text>
+        <text class="a6cH" x="604" y="136.5">moves</text>
+        <text class="a6cH" x="604" y="188.5">3 Trace each total to its range</text>
+        <text class="a6cH" x="604" y="240.5">4 Ask what makes each check</text>
+        <text class="a6cH" x="604" y="256.5">FALSE</text>
+        <text class="a6cS" x="40" y="296">A paper for the board gets all four moves on every sheet. A quick estimate gets move 1.</text>
+        <text class="a6cN" x="40" y="320">Constructed. The moves follow the ICAEW Code on checks and review.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same four moves, in the same order, every time</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four moves<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>1. Read each formula against its label.</strong> Click the cell and say the formula out loud. Does it do what the label says, in the unit the label gives? A bare number in a formula is a hard-coded number: a number typed into a formula, which will not move when the input does.</p><p><strong>2. Switch the scenario and watch.</strong> Change Inputs C4. Every driver whose low, base and high values differ should move in column C, and the outputs with it. A value that does not move is typed, not linked.</p><p><strong>3. Trace each total.</strong> Click it and read its range. Does it cover all 24 months, from column E to column AB?</p><p><strong>4. Test each check.</strong> Ask what would make it FALSE. If nothing could, it is hiding something, not checking it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Review in proportion to risk<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The ICAEW Code asks builders to "implement a review and testing regime consistent with the risk presented." Cinderwell's model decides two years of marketing spend, so every sheet gets all four moves and a second reader. A quick sum for a team meeting needs far less.</p><p>The Code also says: "Include in the model a worksheet dedicated to being a user guide." Cinderwell's guide is one sheet: the question, the scope, what C4 does, what each check tests, and the review notes with their dates.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Checks in a three-statement model<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Cinderwell's model covers operating cash only. A model with an income statement, a balance sheet and a cash-flow statement has one more check that every reviewer looks for first: the balance sheet must balance in every period. That check, and how the three statements connect, are taught in <a href="https://phoebefu6.github.io/learn-finance-with-phoebe/">Finance</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The reviewer who switched first.</strong> The investor's analyst received Cinderwell's model and the base-case outputs. Before reading a single output, the investor's analyst set Inputs C4 to 1, then 3, and watched which cells moved. Then they read every check and asked what would make it FALSE. Their review note listed what was read, what was changed and the date. The founder kept the note on the user-guide sheet. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Review the planted copy</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Review a copy of Cinderwell's model that has six planted mistakes and checks that all say TRUE. Flag what you find, compare with the clean model, open the same copy in a spreadsheet app, then write a review note for a model of your own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: flag rows in the review copy, check the review and compare outputs, open the starter copy and test the checks, and write a review note.">
+        <defs>
+          <filter id="a6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6dB { font: 800 12px Inter, sans-serif; fill: #0B5785; }
+          .a6dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a6dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a6dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a6dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="36" width="128" height="18" fill="#DCEBE6"/><rect x="40" y="54" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="72" y="54" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="104" y="54" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="136" y="54" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="72" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="72" y="72" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="104" y="72" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="136" y="72" width="32" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="90" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="72" y="90" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="104" y="90" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="136" y="90" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="108" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="72" y="108" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="104" y="108" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="136" y="108" width="32" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="126" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="72" y="126" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="104" y="126" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="136" y="126" width="32" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="36" width="128" height="108" fill="none"/>
+          <path d="M184 74 L228 74" marker-end="url(#a6dAr)"/>
+          <circle cx="258" cy="74" r="8" fill="#065F46"/>
+          <circle cx="280" cy="74" r="8" fill="#065F46"/>
+          <circle cx="302" cy="74" r="8" fill="#065F46"/>
+          <circle cx="324" cy="74" r="8" fill="#065F46"/>
+          <circle cx="346" cy="74" r="8" fill="#065F46"/>
+          <path d="M380 74 L424 74" marker-end="url(#a6dAr)"/>
+          <rect x="436" y="30" width="140" height="90" rx="8" fill="#FFFFFF"/><path d="M436 48 L576 48"/><circle cx="447" cy="39" r="2"/><circle cx="456" cy="39" r="2"/>
+          <rect x="450" y="64" width="60" height="16" rx="6" fill="#D1EDE4"/>
+          <rect x="450" y="88" width="100" height="16" rx="6" fill="#DBEEFB"/>
+          <path d="M590 74 L634 74" marker-end="url(#a6dAr)"/>
+          <path d="M650 30 L704 30 L720 46 L720 118 L650 118 Z" fill="#FFFFFF"/><path d="M704 30 L704 46 L720 46"/><path d="M662 60 L708 60" stroke="#46605A" stroke-width="1.4"/><path d="M662 73 L694 73" stroke="#46605A" stroke-width="1.4"/><path d="M662 86 L708 86" stroke="#46605A" stroke-width="1.4"/><path d="M662 99 L694 99" stroke="#46605A" stroke-width="1.4"/>
+          <g transform="translate(744 50) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+        </g>
+        <text class="a6dB" x="104" y="156" text-anchor="middle">Flag the rows</text>
+        <text class="a6dS" x="104" y="174" text-anchor="middle">10 min</text>
+        <text class="a6dL" x="302" y="156" text-anchor="middle">Check and compare</text>
+        <text class="a6dS" x="302" y="174" text-anchor="middle">4 min</text>
+        <text class="a6dL" x="506" y="156" text-anchor="middle">Test the checks</text>
+        <text class="a6dS" x="506" y="174" text-anchor="middle">4 min</text>
+        <text class="a6dL" x="730" y="156" text-anchor="middle">Your review note</text>
+        <text class="a6dS" x="730" y="174" text-anchor="middle">4 min</text>
+        <text class="a6dN" x="30" y="222">Five lights that all say TRUE prove only that nothing they compare disagrees.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - hunt, compare, test the checks, write it down</figcaption>
+    </figure>
+
+    <div id="fmd-bench" data-mode="review"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Flag the rows.</strong> Ten minutes. In <em>The review copy</em> above, use the tabs <em>Inputs</em>, <em>Calculations</em>, <em>Outputs</em> and <em>Checks</em>. Click any cell to read its formula. Switch <em>Scenario (Inputs C4)</em> between <em>Low</em>, <em>Base</em> and <em>High</em>. When you think a row is wrong, press its row button to flag it. Use the four moves from Part 3.</p>
+        <div class="prompt-box good"><span class="label">★ The routine, for this copy</span>1  Read: click one month cell on each row of
+   Calculations. Does the formula match the
+   label and the unit?
+2  Switch: Low, Base, High. Which used value
+   on Inputs does not move?
+3  Trace: click each total on Outputs. Does
+   its range end at month 24?
+4  Checks: for each one, what would make it
+   FALSE? Can anything?</div>
+      </div>
+      <div class="step">
+        <p><strong>Check and compare.</strong> Four minutes. Press <em>Check my review</em>. Then press <em>Show all six, and what each one changes</em>, and read the table comparing the clean model with the review copy. Switch between <em>Base</em> and <em>High</em> and watch the table.</p>
+        <div class="prompt-box good"><span class="label">★ The six, after you have tried</span>1 Calculations 12  fee typed as 0.03
+                   changes nothing today
+2 Outputs 11       total stops at month 23
+                   £2,221,667, not £2,376,367
+3 Inputs 12 / Calculations 17  fixed costs
+   per year used as monthly: lowest cash
+   -£4,486,123 on its own
+4 Inputs 9         price typed 24, no CHOOSE
+                   high: LTV to CAC 4.79, not 5.65
+5 Calculations 18  cash flow adds marketing
+6 Checks 5         compares D18 with itself
+
+Base case: 1, 4 and 6 change nothing a
+reader sees. Mistake 6 hides mistake 5:
+alone, 5 turns check C5 FALSE.</div>
+      </div>
+      <div class="step">
+        <p><strong>Test the checks.</strong> Four minutes. Open <code>cinderwell-review.xlsx</code> from <a href="https://github.com/phoebefu6/learn-financial-modelling-with-phoebe/tree/main/starter">the starter</a> in Excel, Google Sheets or Numbers. On Checks, read C5. Type the formula it should have, from Part 1, and watch C5 and C10. On paper: for each of the five checks, write one thing that would make it FALSE.</p>
+        <div class="prompt-box good"><span class="label">★ What happens, after you have tried</span>Checks C5 was
+  =ABS(Calculations!D18-Calculations!D18)&lt;0.01
+Type
+  =ABS(Calculations!D18-(Calculations!D14
+  -Calculations!D16-Calculations!D17))&lt;0.01
+
+C5 turns FALSE, and so does C10: the sign
+flip in row 18 was there all along.
+All six together, base case: lowest cash
+-£3,046,123 in month 24, every check TRUE
+until you fix C5.</div>
+      </div>
+      <div class="step">
+        <p><strong>Your review note.</strong> Four minutes. For a model you use, write a review note: what the model decides, how deep the review went and why, what you read, what you switched, what each check would catch, and what you changed. Date it, and put it inside the workbook.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's review note, as written</span>Model     Cinderwell, marketing plan, 24 months
+Decides   2 years of marketing spend: full review
+Read      every row of Calculations, Outputs C4-C12
+Switched  C4 to 1, 2, 3: price did not move
+Traced    every total, E to AB
+Checks    C5 could never fail: rewritten
+Changed   price, fee, fixed costs, revenue
+          total, row 18 sign, check C5
+Date      reviewer and date on the user guide</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A review that only reads outputs</span>Opened the Outputs sheet.
+Numbers look sensible for a growing business.
+Checks sheet: all TRUE.
+Base case only. Nothing switched, nothing traced.
+No note left in the workbook.
+
+Approved?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>After the course</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Add at least one equality check to a model you use: the same number worked out by two routes, compared with ABS(...) &lt; 0.01, plus a master check.</li>
+      <li>For every check in that model, write one thing that would make it FALSE. Rewrite or delete any check where you cannot.</li>
+      <li>Run the four moves on the model: read, switch, trace, test the checks. Keep the time short if the decision is small.</li>
+      <li>Add a user-guide sheet: the question, the scope, the switch, what each check tests, and a dated review note.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Every check on a model's Checks sheet says TRUE. What does that tell you?</p>
+      <button class="qopt" type="button">A · The model has no mistakes</button>
+      <button class="qopt" type="button">B · The outputs are correct in the base case</button>
+      <button class="qopt" type="button">C · Only that the things the checks compare agree; mistakes they do not compare can remain</button>
+      <button class="qopt" type="button">D · The model was reviewed by a second person</button>
+      <p class="qwhy">A check catches only what can make it FALSE. In the planted copy every check said TRUE with six mistakes in place, three of which changed nothing in the base case.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Which question best tests whether a check is worth keeping?</p>
+      <button class="qopt" type="button">A · What change in the model would make it say FALSE?</button>
+      <button class="qopt" type="button">B · Does it use ABS and a small tolerance?</button>
+      <button class="qopt" type="button">C · Is it on its own sheet, coloured green?</button>
+      <button class="qopt" type="button">D · Does the master check include it?</button>
+      <p class="qwhy">A check that nothing can make FALSE is decoration. Cinderwell's planted check compared a total with itself, and it hid the sign flip that the real check would have caught.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Price on Inputs was typed as 24 instead of using CHOOSE. Why does the base case not show it?</p>
+      <button class="qopt" type="button">A · Typed values are ignored by the Outputs sheet</button>
+      <button class="qopt" type="button">B · The checks correct typed values automatically</button>
+      <button class="qopt" type="button">C · CHOOSE only matters in the low case</button>
+      <button class="qopt" type="button">D · The base price is £24 anyway; only switching to high, where price should be £26, shows it stuck</button>
+      <p class="qwhy">Switching the scenario is how a reviewer finds an input that is not connected. In the high case LTV to CAC reads 4.79 instead of 5.65.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">An equality check for values calculated separately; a master check; review in proportion to risk; a user-guide worksheet</span><span class="note">ICAEW Financial Modelling Code, launched late 2018; the PDF served is the 2024 printing. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Spreadsheets completed by copying and pasting; divided by their sum instead of their average; likely muted volatility by a factor of two; unclear when introduced</span><span class="note">Report of JPMorgan Chase &amp; Co. Management Task Force Regarding 2012 CIO Losses, 16 January 2013, printed pp.124, 128, 129</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">88% of 113 field-audited spreadsheets had errors, several studies counting only major errors</span><span class="note">Ray Panko, What We Know About Spreadsheet Errors, 1998, revised 2008</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The five checks, the six planted mistakes and what each changes</span><span class="note">Calculated from Cinderwell's workbook. A separate Python program, the page and the starter workbooks, recalculated in a spreadsheet app, give the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell, its workbook and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Check</b><span>Two routes to one number, compared.</span></div>
+      <div class="cheat-item"><b>Master check</b><span>AND of every check, in one cell.</span></div>
+      <div class="cheat-item"><b>Test a check</b><span>What would make it FALSE?</span></div>
+      <div class="cheat-item"><b>Read</b><span>Each formula against its label.</span></div>
+      <div class="cheat-item"><b>Switch</b><span>A value that does not move is typed.</span></div>
+      <div class="cheat-item"><b>Review note</b><span>What, how deep, when: in the workbook.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Where next</span>
+    <p>A model that passes its checks and a review is ready to inform a decision. The next question is whether the plan is worth doing at all: the value of cash that arrives over years, and the option to wait. That is <a href="https://phoebefu6.github.io/learn-business-cases-roi-with-phoebe/">Business Cases &amp; ROI</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 6 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a5-scenarios-and-switches.html">← Prev: Scenarios and switches</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

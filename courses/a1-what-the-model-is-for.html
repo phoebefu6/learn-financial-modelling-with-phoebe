@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Start a financial model from the decision it serves, not from a blank spreadsheet. Name the outputs that answer it and the bar they must clear, then break each output into drivers you can observe or decide.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="What the model is for, and the driver tree - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 1 of 6. Start a financial model from the decision it serves, not from a blank spreadsheet. Name the outputs that answer it and the bar they must clear, then break each output into drivers you can observe or decide.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a1-what-the-model-is-for.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the model is for, and the driver tree - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. Start a financial model from the decision it serves, not from a blank spreadsheet. Name the outputs that answer it and the bar they must clear, then break each output into drivers you can observe or decide.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · What the model is for, and the driver tree - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 1 of 6</div>
+    <h1>What the model is for, and the <span class="accent">driver tree</span></h1>
+    <p class="sub">A financial model is a machine for answering one question. Most spreadsheets that go wrong were started without one. This session starts with the question, names the numbers that answer it, and breaks those numbers into drivers: the inputs someone can observe, look up or decide.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: a pen and paper is enough</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · The decision, the driver tree, and how much detail</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Cinderwell's driver tree</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where the course starts</h2>
+    </div>
+    <p class="lede">The example in every session is <strong>Cinderwell, a constructed plant-subscription business</strong>: a box of plants every month, cancel any time. Cinderwell and every number about it are made up for teaching. The modelling standards and the quotes are real, and were read on 19 December 2026. A <strong>driver</strong> is an input to the model that someone can observe or decide, such as the price of a box. An <strong>output</strong> is a number the model calculates to answer the question, such as the lowest cash balance in the next two years.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with a one-sentence question, the outputs that answer it and the bar they must clear, and a driver tree for Cinderwell that ends in eight drivers, each with a unit and a place its number comes from.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the decision a model serves</span>
+      <h2>Start from the decision, not the spreadsheet</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before any cell is typed, write the question the model must answer, who will decide, and by when. Then name the few outputs that answer it, and the bar each must clear. Everything in the model exists to move those outputs. Anything that does not is decoration.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The founder asks whether Cinderwell can spend 30,000 pounds a month on marketing for two years. An arrow leads to the question written on a page, then to three output boxes: lowest cash, LTV to CAC and months to earn back CAC, each with its bar.">
+        <defs>
+          <filter id="a1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1aH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a1aI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a1aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a1aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a1aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(36 92) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+          <path d="M106 30 L336 30 Q346 30 346 40 L346 92 Q346 102 336 102 L134 102 L116 116 L118 102 L106 102 Q96 102 96 92 L96 40 Q96 30 106 30 Z" fill="#FFFFFF"/>
+          <path d="M356 150 L396 150" marker-end="url(#a1aAr)"/>
+          <path d="M408 104 L470 104 L486 120 L486 202 L408 202 Z" fill="#DBEEFB"/><path d="M470 104 L470 120 L486 120"/><path d="M420 134 L474 134" stroke="#46605A" stroke-width="1.4"/><path d="M420 147 L460 147" stroke="#46605A" stroke-width="1.4"/><path d="M420 160 L474 160" stroke="#46605A" stroke-width="1.4"/><path d="M420 173 L460 173" stroke="#46605A" stroke-width="1.4"/><path d="M420 186 L474 186" stroke="#46605A" stroke-width="1.4"/>
+          <path d="M498 150 L546 82" marker-end="url(#a1aAr)"/>
+          <path d="M498 150 L546 150" marker-end="url(#a1aAr)"/>
+          <path d="M498 150 L546 218" marker-end="url(#a1aAr)"/>
+          <rect x="556" y="56" width="290" height="52" rx="10" fill="#D1EDE4"/>
+          <rect x="556" y="124" width="290" height="52" rx="10" fill="#D1EDE4"/>
+          <rect x="556" y="192" width="290" height="52" rx="10" fill="#D1EDE4"/>
+        </g>
+        <text class="a1aI" x="108" y="55.0">Can we spend £30,000 a month on</text>
+        <text class="a1aI" x="108" y="70.0">marketing for two years, and is each</text>
+        <text class="a1aI" x="108" y="85.0">subscriber worth it?</text>
+        <text class="a1aS" x="447" y="226" text-anchor="middle">the question,</text>
+        <text class="a1aS" x="447" y="242" text-anchor="middle">in one sentence</text>
+        <text class="a1aH" x="568" y="78.0">Lowest cash in 24 months</text>
+        <text class="a1aI" x="568" y="94.0">bar: never below £0</text>
+        <text class="a1aH" x="568" y="146.0">LTV to CAC</text>
+        <text class="a1aI" x="568" y="162.0">bar: at least 3</text>
+        <text class="a1aH" x="568" y="214.0">Months to earn back CAC</text>
+        <text class="a1aI" x="568" y="230.0">bar: at most 6</text>
+        <text class="a1aN" x="40" y="288">Constructed. Three outputs answer the founder's two-part question; the bar says what yes looks like.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - question first, then the outputs that answer it</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The question in one sentence<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A useful question names a decision, a time span and a person who decides. "Model the business" is not a question. "Can Cinderwell spend £30,000 a month on marketing for the next 24 months without its cash falling below zero, and does each subscriber earn back what it cost to win?" is one. It already tells you the time span (24 months), the outputs (cash, and the return on each subscriber) and what yes looks like.</p><p>Write it at the top of the model, where every reader sees it first.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Outputs, and the bar they must clear<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Name the outputs before the inputs. Cinderwell's founder needs three: the lowest cash balance in 24 months, <strong>LTV to CAC</strong> (what a subscriber is worth over their life, divided by what it cost to win them) and the months it takes to earn that cost back. Session 4 builds all three.</p><p>Then write the bar each must clear. Cinderwell's board set its own: cash never below £0, LTV to CAC at least 3, and the cost of winning a subscriber earned back within 6 months. Without a bar, any answer can be argued to be fine.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Say what the model leaves out<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A model that answers one question well is better than one that answers every question badly. Cinderwell's model covers its operating cash for 24 months. It has no balance sheet, no tax and no discounting. Those belong to other models: the three statements wired together are in <a href="https://phoebefu6.github.io/learn-finance-with-phoebe/">Finance</a>, and the value of money over time is in <a href="https://phoebefu6.github.io/learn-business-cases-roi-with-phoebe/">Business Cases &amp; ROI</a>. Write the scope in a line under the question, so nobody reads more into the model than it holds.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The standard says the same.</strong> The ICAEW Financial Modelling Code, from the professional body for chartered accountants in England and Wales, asks for dashboards "summarising important outputs that answer the questions the model was built for". The model has questions, and the outputs answer them. The Code calls itself a framework, not a tick-box compliance tool.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers drivers</span>
+      <h2>The driver tree: from output to things you can observe</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Take each output and ask what it is made of. Keep asking until every branch ends in a number someone can observe, look up or decide. Those ends are the drivers. Everything between them and the output is arithmetic.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tree. Lowest cash at the top comes from cash flow, which is contribution minus marketing minus fixed costs. Contribution comes from subscribers and what each one leaves. Subscribers come from new subscribers, marketing divided by CAC, and the cancellation rate. Each subscriber leaves price less payment fee less box cost. Eight leaves are shaded as drivers.">
+        <defs>
+          <filter id="a1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1bH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a1bI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a1bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a1bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a1bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="330" y="20" width="220" height="46" rx="10" fill="#D1EDE4"/>
+          <path d="M440 66 L440 88" marker-end="url(#a1bAr)"/>
+          <rect x="330" y="90" width="220" height="46" rx="10" fill="#FFFFFF"/>
+          <path d="M440 136 L440 150" fill="none"/>
+          <path d="M150 150 L770 150" fill="none"/>
+          <path d="M150 150 L150 168" marker-end="url(#a1bAr)"/>
+          <path d="M560 150 L560 168" marker-end="url(#a1bAr)"/>
+          <path d="M770 150 L770 168" marker-end="url(#a1bAr)"/>
+          <rect x="40" y="170" width="220" height="46" rx="10" fill="#FFFFFF"/>
+          <rect x="450" y="170" width="220" height="46" rx="10" fill="#DBEEFB"/>
+          <rect x="690" y="170" width="160" height="46" rx="10" fill="#DBEEFB"/>
+          <path d="M150 216 L150 232" fill="none"/>
+          <path d="M70 232 L360 232" fill="none"/>
+          <path d="M70 232 L70 250" marker-end="url(#a1bAr)"/>
+          <path d="M360 232 L360 250" marker-end="url(#a1bAr)"/>
+          <rect x="20" y="252" width="230" height="46" rx="10" fill="#FFFFFF"/>
+          <rect x="270" y="252" width="200" height="46" rx="10" fill="#FFFFFF"/>
+          <path d="M135 298 L135 310" fill="none"/>
+          <path d="M40 310 L190 310" fill="none"/>
+          <path d="M40 310 L40 322" marker-end="url(#a1bAr)"/>
+          <path d="M190 310 L190 322" marker-end="url(#a1bAr)"/>
+          <rect x="10" y="324" width="120" height="44" rx="10" fill="#DBEEFB"/>
+          <rect x="140" y="324" width="120" height="44" rx="10" fill="#DBEEFB"/>
+          <path d="M370 298 L370 322" marker-end="url(#a1bAr)"/>
+          <rect x="280" y="324" width="196" height="44" rx="10" fill="#DBEEFB"/>
+        </g>
+        <text class="a1bH" x="342" y="39.0">Lowest cash, 24 months</text>
+        <text class="a1bI" x="342" y="55.0">the output</text>
+        <text class="a1bH" x="342" y="116.5">Cash flow, each month</text>
+        <text class="a1bH" x="52" y="189.0">Contribution</text>
+        <text class="a1bS" x="52" y="205.0">subscribers x left per box</text>
+        <text class="a1bH" x="462" y="189.0">less Marketing spend</text>
+        <text class="a1bI" x="462" y="205.0">£ per month</text>
+        <text class="a1bH" x="702" y="189.0">less Fixed costs</text>
+        <text class="a1bI" x="702" y="205.0">£ per month</text>
+        <text class="a1bH" x="32" y="271.0">Subscribers</text>
+        <text class="a1bS" x="32" y="287.0">new less cancellations</text>
+        <text class="a1bH" x="282" y="271.0">Left per box</text>
+        <text class="a1bS" x="282" y="287.0">price, fee, box cost</text>
+        <text class="a1bH" x="22" y="342.0">New</text>
+        <text class="a1bI" x="22" y="358.0">marketing / CAC</text>
+        <text class="a1bH" x="152" y="342.0">Cancel rate</text>
+        <text class="a1bI" x="152" y="358.0">share a month</text>
+        <text class="a1bH" x="292" y="342.0">Price, fee, cost/box</text>
+        <text class="a1bI" x="292" y="358.0">three drivers</text>
+        <text class="a1bS" x="500" y="300">Shaded: drivers. Eight in all,</text>
+        <text class="a1bS" x="500" y="318">counting the cash at the start</text>
+        <text class="a1bS" x="500" y="336">and the CAC inside New.</text>
+        <text class="a1bN" x="500" y="362">Constructed. Cinderwell's tree.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - branch until you reach a driver</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Branch until you can name a source<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A branch is finished when you can say where its number comes from. "Subscribers" is not finished: it is made of new subscribers and cancellations. "Monthly cancellation rate" is finished: the billing system records who cancelled each month. If you cannot name a source or an owner, keep branching, or mark the number as an assumption and say whose.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Cinderwell's eight drivers<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Driver</th><th>Unit</th><th>Base</th><th>Where the number comes from</th></tr></thead>
+          <tbody>
+            <tr><td>Marketing spend</td><td>£ per month</td><td>30,000</td><td>the founder's decision</td></tr>
+            <tr><td>Cost to win one subscriber (CAC)</td><td>£ per new subscriber</td><td>60</td><td>last quarter's ad spend / new subscribers</td></tr>
+            <tr><td>Monthly cancellation rate</td><td>share per month</td><td>6%</td><td>billing history</td></tr>
+            <tr><td>Price per box</td><td>£ per month</td><td>24</td><td>the founder's decision</td></tr>
+            <tr><td>Cost per box</td><td>£ per box</td><td>13</td><td>supplier and courier quotes</td></tr>
+            <tr><td>Payment fee</td><td>share of price</td><td>3%</td><td>the payment provider's contract</td></tr>
+            <tr><td>Fixed costs</td><td>£ per month</td><td>18,000</td><td>payroll and rent</td></tr>
+            <tr><td>Cash at the start</td><td>£</td><td>400,000</td><td>the bank balance</td></tr>
+          </tbody>
+        </table><p>Two are decisions, five are observed or contracted, one is a balance. Each has a unit. Session 2 puts each in exactly one cell.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Growth is an output, not a driver<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A common first model types "revenue grows 8% a month". That number has no source anyone can check, and it does not move when marketing is cut. In a driver model, growth comes out: 500 new subscribers a month, less 6% cancelling, gives a revenue line that rises fast and then levels off. If a driver itself must be predicted from history, such as next season's cancellations, that is a forecasting job: see <a href="https://phoebefu6.github.io/learn-timeseries-forecasting-with-phoebe/">Time-series Forecasting</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The line that did not move.</strong> Cinderwell's founder kept a first plan with "revenue +8% a month" typed in. When the board asked what happens if marketing is cut to £20,000, the plan gave the same revenue as before. Nothing in it connected marketing to subscribers. The driver tree made the link: marketing / CAC = new subscribers a month.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers how much detail</span>
+      <h2>As much detail as the decision needs, and no more</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Every extra driver is a number someone must find, defend and keep up to date. Add detail where the decision is sensitive, and stop where it is not. Cinderwell's decision is about marketing and cash, so one average cost per box is enough; forty plant varieties are not.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a crowded spreadsheet with many shaded input cells, labelled 40 varieties times 12 channels. Right: a small spreadsheet with eight shaded input cells, labelled eight drivers.">
+        <defs>
+          <filter id="a1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1cA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a1cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a1cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a1cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="48" width="336" height="18" fill="#DCEBE6"/><rect x="40" y="66" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="68" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="66" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="180" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="66" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="292" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="66" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="84" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="152" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="84" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="264" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="84" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="84" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="102" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="124" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="102" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="236" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="102" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="348" y="102" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="120" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="96" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="120" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="208" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="120" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="320" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="120" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="138" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="68" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="138" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="180" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="138" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="292" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="138" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="156" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="152" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="156" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="264" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="156" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="156" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="40" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="174" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="124" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="174" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="236" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="174" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="348" y="174" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="68" y="192" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="96" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="180" y="192" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="208" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="292" y="192" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="320" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="192" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="210" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="68" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="96" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="124" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="152" y="210" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="180" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="208" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="236" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="210" width="28" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="292" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="348" y="210" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="48" width="336" height="180" fill="none"/>
+          <path d="M430 40 L430 270" fill="none" stroke-dasharray="6 5"/>
+          <rect x="470" y="48" width="270" height="20" fill="#DCEBE6"/><rect x="470" y="68" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="68" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="68" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="88" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="88" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="88" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="108" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="108" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="108" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="128" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="128" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="128" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="148" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="148" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="148" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="168" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="168" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="168" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="188" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="188" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="188" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="208" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="560" y="208" width="90" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="650" y="208" width="90" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="470" y="48" width="270" height="180" fill="none"/>
+        </g>
+        <text class="a1cA" x="40" y="34">TOO MUCH: EVERY DETAIL A DRIVER</text>
+        <text class="a1cS" x="40" y="250">40 plant varieties, 12 ad channels:</text>
+        <text class="a1cS" x="40" y="266">hundreds of inputs nobody keeps current</text>
+        <text class="a1cA" x="470" y="34">ENOUGH: EIGHT DRIVERS</text>
+        <text class="a1cS" x="470" y="250">one average cost per box, one CAC:</text>
+        <text class="a1cS" x="470" y="266">each with an owner and a source</text>
+        <text class="a1cN" x="40" y="290">Constructed. The right size depends on the question, not on how much data exists.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - detail where the decision is</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Detail where the answer is sensitive<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Split a driver only when the split could change the decision. If Cinderwell were choosing between two ad channels, CAC per channel would matter. For "how much can we spend in total", one CAC is enough. Session 5 shows how to find which drivers move the answer most; start simple and add detail there.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Constants are not drivers<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Twelve months in a year, or 100 to turn a share into a percentage, never change and need no input cell. The FAST Standard, a free rulebook for model layout, bans numbers typed into formulas but makes an exception for universal ones. It says embedding "12 (12 months a year)" is "permissible, even sensible". A tax rate or a fee is different: it can change, so it is a driver.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Write the tree before you open the spreadsheet<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A tree on paper takes ten minutes and shows the whole model at once. In a spreadsheet the same structure is spread over hundreds of cells, and missing links are invisible. Keep the drawing: it becomes the first page of the model's user guide.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Forty varieties.</strong> Cinderwell's operations manager offered a cost for each of 40 plant varieties. For the marketing question, the model needed one number: the average cost of a box, £13. The variety detail stayed in the operations sheet, where it is kept up to date, and the model took its average.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Cinderwell's driver tree</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Write the question, draw the tree down to drivers, trace one number through it by hand, then draw a tree for a decision of your own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: write the question, draw the tree, trace one number with a calculator, and draw your own tree.">
+        <defs>
+          <filter id="a1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1dB { font: 800 12px Inter, sans-serif; fill: #0B5785; }
+          .a1dI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a1dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a1dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a1dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a1dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 30 L114 30 L130 46 L130 118 L60 118 Z" fill="#DBEEFB"/><path d="M114 30 L114 46 L130 46"/><path d="M72 60 L118 60" stroke="#46605A" stroke-width="1.4"/><path d="M72 73 L104 73" stroke="#46605A" stroke-width="1.4"/><path d="M72 86 L118 86" stroke="#46605A" stroke-width="1.4"/><path d="M72 99 L104 99" stroke="#46605A" stroke-width="1.4"/>
+          <path d="M150 74 L196 74" marker-end="url(#a1dAr)"/>
+          <path d="M261.7 46.7 L238.3 71.3" fill="none"/>
+          <path d="M278.3 46.7 L301.7 71.3" fill="none"/>
+          <path d="M224.4 90.6 L215.6 107.4" fill="none"/>
+          <path d="M235.6 90.6 L244.4 107.4" fill="none"/>
+          <path d="M315.6 90.6 L324.4 107.4" fill="none"/>
+          <circle cx="270" cy="38" r="9" fill="#D1EDE4"/>
+          <circle cx="230" cy="80" r="9" fill="#FFFFFF"/>
+          <circle cx="310" cy="80" r="9" fill="#FFFFFF"/>
+          <circle cx="210" cy="118" r="9" fill="#DBEEFB"/>
+          <circle cx="250" cy="118" r="9" fill="#DBEEFB"/>
+          <circle cx="330" cy="118" r="9" fill="#DBEEFB"/>
+          <path d="M360 74 L406 74" marker-end="url(#a1dAr)"/>
+          <rect x="420" y="36" width="90" height="18" fill="#DCEBE6"/><rect x="420" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="480" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="420" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="72" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="480" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="420" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="450" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="480" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="420" y="36" width="90" height="72" fill="none"/>
+          <path d="M530 74 L576 74" marker-end="url(#a1dAr)"/>
+          <g transform="translate(600 40) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+          <path d="M670 26 L840 26 Q850 26 850 36 L850 56 Q850 66 840 66 L698 66 L680 80 L682 66 L670 66 Q660 66 660 56 L660 36 Q660 26 670 26 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a1dB" x="95" y="156" text-anchor="middle">Question</text>
+        <text class="a1dS" x="95" y="174" text-anchor="middle">3 min</text>
+        <text class="a1dL" x="270" y="156" text-anchor="middle">Draw the tree</text>
+        <text class="a1dS" x="270" y="174" text-anchor="middle">8 min</text>
+        <text class="a1dL" x="465" y="156" text-anchor="middle">Trace one number</text>
+        <text class="a1dS" x="465" y="174" text-anchor="middle">5 min</text>
+        <text class="a1dI" x="672" y="50.0">What is my question?</text>
+        <text class="a1dL" x="700" y="156" text-anchor="middle">Your own tree</text>
+        <text class="a1dS" x="700" y="174" text-anchor="middle">6 min</text>
+        <text class="a1dN" x="30" y="222">A model is finished on paper before it is started in a spreadsheet.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - question, tree, trace, yours</figcaption>
+    </figure>
+
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Write the question.</strong> Three minutes. One sentence: the decision, the time span, who decides. Under it, the outputs that answer it and the bar each must clear.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's question</span>Question  Can Cinderwell spend £30,000 a month on
+          marketing for 24 months without cash
+          falling below £0, and does each
+          subscriber earn back what it cost to win?
+Decides   the founder, with the board
+Outputs   lowest cash in 24 months   bar: &gt;= £0
+          LTV to CAC                 bar: &gt;= 3
+          months to earn back CAC    bar: &lt;= 6
+Scope     operating cash only: no tax, no
+          balance sheet, no discounting</div>
+      </div>
+      <div class="step">
+        <p><strong>Draw the tree.</strong> Eight minutes. Start from lowest cash. Branch until every end is a driver with a unit and a source. Shade the drivers.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's tree, written out</span>Lowest cash in 24 months
+ = cash at the start + each month's cash flow
+   cash flow = contribution - marketing - fixed
+     contribution = subscribers x left per box
+       subscribers = last month's x (1 - cancel)
+                     + new
+         new = marketing / CAC
+       left per box = price x (1 - fee) - cost
+Drivers (8): marketing, CAC, cancel rate, price,
+cost per box, fee, fixed costs, cash at start</div>
+      </div>
+      <div class="step">
+        <p><strong>Trace one number.</strong> Five minutes, with a calculator. Using the base drivers from the table in Part 2, work out new subscribers a month, and what one subscriber leaves each month after the fee and the box.</p>
+        <div class="prompt-box good"><span class="label">★ The two numbers</span>New subscribers a month
+  £30,000 / £60 = 500
+
+Left per subscriber per month
+  £24 x (1 - 3%) - £13
+  = £23.28 - £13 = £10.28
+
+Session 4 turns these two into payback
+and lifetime value.</div>
+      </div>
+      <div class="step">
+        <p><strong>Your own tree.</strong> Six minutes. Pick a decision at work that a spreadsheet is meant to answer. Write its question in one sentence and draw its tree to the drivers. Mark any end where you cannot name a source: that is the first thing to find out.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A model that starts in the spreadsheet</span>Revenue grows 8% a month.
+Costs are 60% of revenue.
+Marketing is a line on its own.
+No question at the top.
+
+What happens to subscribers if marketing is cut?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Write the one-sentence question, outputs and bar for one model you use or build at work.</li>
+      <li>Draw its driver tree to the drivers. Give each driver a unit and a source.</li>
+      <li>Count the drivers. Mark the ones whose split could change the decision, and the ones that could be merged.</li>
+      <li>Find one number in that model that is typed in but is really an output, like a growth rate. Write what drivers it should come from.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Which is the best opening line for a model?</p>
+      <button class="qopt" type="button">A · Cinderwell financial model, version 3</button>
+      <button class="qopt" type="button">B · Revenue, costs and cash for the next five years</button>
+      <button class="qopt" type="button">C · Can we spend £30,000 a month on marketing for 24 months without cash falling below £0?</button>
+      <button class="qopt" type="button">D · All figures in pounds</button>
+      <p class="qwhy">A question names the decision, the time span and what yes looks like. The others describe the spreadsheet, not what it is for.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · When is a branch of the driver tree finished?</p>
+      <button class="qopt" type="button">A · When you can name where its number comes from, or who decides it</button>
+      <button class="qopt" type="button">B · When it has at least three sub-branches</button>
+      <button class="qopt" type="button">C · When it matches a line in last year's accounts</button>
+      <button class="qopt" type="button">D · When it is expressed as a growth rate</button>
+      <p class="qwhy">A driver is something someone can observe, look up or decide. If you cannot name a source or an owner, keep branching or mark it as an assumption.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Cinderwell's plan types "revenue +8% a month". What is wrong with that?</p>
+      <button class="qopt" type="button">A · 8% is too high for a subscription business</button>
+      <button class="qopt" type="button">B · Revenue should be typed in as a yearly figure</button>
+      <button class="qopt" type="button">C · Growth rates must be entered as decimals</button>
+      <button class="qopt" type="button">D · Growth is an output: it should come from marketing, CAC and cancellations, so it moves when they do</button>
+      <p class="qwhy">A typed growth rate has no source and ignores the drivers. Built from new subscribers and cancellations, revenue changes when marketing or CAC change.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Dashboards summarising outputs that answer the model's questions; a framework, not tick-box compliance</span><span class="note">ICAEW Financial Modelling Code, launched late 2018; the PDF served is the 2024 printing. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">No embedded constants, except universal ones such as 12 months a year</span><span class="note">FAST Standard 02c, July 2019, rule 3.04-01 and its notes</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The question, the outputs, the bar and the driver tree</span><span class="note">The professional norm, shown on Cinderwell</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell, its numbers, its bar and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Question first</b><span>Decision, time span, who decides.</span></div>
+      <div class="cheat-item"><b>Outputs next</b><span>The few numbers that answer it.</span></div>
+      <div class="cheat-item"><b>Then the bar</b><span>What yes looks like, written down.</span></div>
+      <div class="cheat-item"><b>Branch to drivers</b><span>Each with a unit and a source.</span></div>
+      <div class="cheat-item"><b>Growth is an output</b><span>Never type it in.</span></div>
+      <div class="cheat-item"><b>Detail only where</b><span>the decision is sensitive to it.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The tree is on paper. Session 2 puts it in a spreadsheet a stranger can follow: inputs in one place, one formula per row, a unit on every line and one timeline.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="a2-a-layout-a-reader-can-follow.html">Next: A layout a reader can follow →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

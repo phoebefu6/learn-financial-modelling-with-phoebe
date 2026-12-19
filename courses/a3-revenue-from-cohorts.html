@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Build a subscription business&#x27;s revenue from cohorts: the subscribers who joined in each month, each group shrinking by the cancellation rate. Stack them and you have the subscriber line. Then avoid the most common mistake in turning a yearly cancellation figure into a monthly one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Revenue from cohorts - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 3 of 6. Build a subscription business&#x27;s revenue from cohorts: the subscribers who joined in each month, each group shrinking by the cancellation rate. Stack them and you have the subscriber line. Then avoid the most common mistake in turning a yearly cancellation figure into a monthly one.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a3-revenue-from-cohorts.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Revenue from cohorts - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. Build a subscription business&#x27;s revenue from cohorts: the subscribers who joined in each month, each group shrinking by the cancellation rate. Stack them and you have the subscriber line. Then avoid the most common mistake in turning a yearly cancellation figure into a monthly one.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Revenue from cohorts - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 3 of 6</div>
+    <h1>Revenue from <span class="accent">cohorts</span></h1>
+    <p class="sub">Session 2 laid out a workbook a stranger can follow. This session builds its most important line: how many subscribers Cinderwell has each month. The answer is a stack of groups, one for each month's sign-ups, and it explains why growth slows even when marketing does not.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · A cohort, the layer cake, and the monthly vs yearly trap</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Build the layer cake</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">The example is still <strong>Cinderwell, a constructed plant-subscription business</strong>; the business, its numbers and its stories are made up for teaching. David Skok's guide, the a16z metrics list and the HackerNoon article are real, and were read on 19 December 2026. A <strong>cohort</strong> is the subscribers who joined in one month. The <strong>cancellation rate</strong> is the share of subscribers who leave in a month: 6% in Cinderwell's base case. Cinderwell wins 500 new subscribers a month: £30,000 of marketing divided by a CAC, the cost to win one subscriber, of £60.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with a cohort build of Cinderwell's subscriber line, written by hand for four months and read in the workbook for 24, its revenue, and a one-line rule for turning a yearly cancellation figure into a monthly rate.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers a cohort and its curve</span>
+      <h2>A cohort, and how it shrinks</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Take the 500 people who joined Cinderwell in month 1. Every month after, 6% of those still there cancel. The group gets smaller each month, but by a smaller number each time, because 6% of a smaller group is fewer people.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twenty-four bars for one cohort of 500 subscribers, each bar 6 percent shorter than the one before. The bar 12 months after joining is shaded at 48 percent of the start; the bar for month 24 is shaded at 120 subscribers.">
+        <defs>
+          <filter id="a3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3aA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a3aL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a3aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a3aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a3aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="60" width="26" height="170" rx="6" fill="#D1EDE4"/>
+          <rect x="92" y="70" width="26" height="160" rx="6" fill="#D1EDE4"/>
+          <rect x="124" y="80" width="26" height="150" rx="6" fill="#D1EDE4"/>
+          <rect x="156" y="89" width="26" height="141" rx="6" fill="#D1EDE4"/>
+          <rect x="188" y="97" width="26" height="133" rx="6" fill="#D1EDE4"/>
+          <rect x="220" y="105" width="26" height="125" rx="6" fill="#D1EDE4"/>
+          <rect x="252" y="113" width="26" height="117" rx="6" fill="#D1EDE4"/>
+          <rect x="284" y="120" width="26" height="110" rx="6" fill="#D1EDE4"/>
+          <rect x="316" y="126" width="26" height="104" rx="6" fill="#D1EDE4"/>
+          <rect x="348" y="133" width="26" height="97" rx="6" fill="#D1EDE4"/>
+          <rect x="380" y="138" width="26" height="92" rx="6" fill="#D1EDE4"/>
+          <rect x="412" y="144" width="26" height="86" rx="6" fill="#D1EDE4"/>
+          <rect x="444" y="149" width="26" height="81" rx="6" fill="#DBEEFB"/>
+          <rect x="476" y="154" width="26" height="76" rx="6" fill="#D1EDE4"/>
+          <rect x="508" y="159" width="26" height="71" rx="6" fill="#D1EDE4"/>
+          <rect x="540" y="163" width="26" height="67" rx="6" fill="#D1EDE4"/>
+          <rect x="572" y="167" width="26" height="63" rx="6" fill="#D1EDE4"/>
+          <rect x="604" y="171" width="26" height="59" rx="6" fill="#D1EDE4"/>
+          <rect x="636" y="174" width="26" height="56" rx="6" fill="#D1EDE4"/>
+          <rect x="668" y="178" width="26" height="52" rx="6" fill="#D1EDE4"/>
+          <rect x="700" y="181" width="26" height="49" rx="6" fill="#D1EDE4"/>
+          <rect x="732" y="184" width="26" height="46" rx="6" fill="#D1EDE4"/>
+          <rect x="764" y="186" width="26" height="44" rx="6" fill="#D1EDE4"/>
+          <rect x="796" y="189" width="26" height="41" rx="6" fill="#DBEEFB"/>
+          <path d="M52 232 L832 232" fill="none"/>
+          <path d="M458 106 L458 142" fill="none"/>
+        </g>
+        <text class="a3aA" x="40" y="30">ONE COHORT: THE 500 WHO JOINED IN MONTH 1</text>
+        <text class="a3aS" x="60" y="52">500 = 100%</text>
+        <text class="a3aL" x="458" y="98" text-anchor="middle">12 months later: 48% left</text>
+        <text class="a3aL" x="824" y="178" text-anchor="end">month 24: 120 left</text>
+        <text class="a3aS" x="60" y="250">month 1</text>
+        <text class="a3aS" x="458" y="250" text-anchor="middle">month 13</text>
+        <text class="a3aS" x="824" y="250" text-anchor="end">month 24</text>
+        <text class="a3aN" x="40" y="288">Constructed Cinderwell base case. People left = 500 x 0.94 for every month since joining.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one month's sign-ups, shrinking by 6% a month</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What a cohort is<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Skok's widely used guide to subscription metrics puts it simply: "A cohort is simply a fancy word for a group of customers." He uses cohort analysis "to observe what happens to the group of customers that joined in a particular month."</p><p>Cinderwell's month 1 cohort starts at 500. One month later 6% have left, so 470 remain. Then 442, then 415. After 12 months, 0.94 multiplied by itself 12 times, <strong>48%</strong> are still there. By month 24, <strong>120</strong> of the 500 remain.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Retention by cohort: start every curve at 100%<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>a16z's list of 16 startup metrics (2015) describes retention by cohort as "Month 1 = 100% of installed base", and each later month as the share of the original group still paying. Starting every cohort at 100% lets you compare a month that won 300 subscribers with a month that won 700.</p><p>Cinderwell's curve is 100%, 94%, 88%, and so on. With real billing data, each cohort has its own curve, and you can see whether newer cohorts stay longer than older ones.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>One rate for every month is an assumption<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Cinderwell's model uses the same 6% in a subscriber's first month and in their twentieth. Real cohorts can behave differently: some businesses lose more people in the first months, and those who stay may then stay longer. Skok uses cohorts to see whether cancellations are heavier at the start and when they settle. If your data shows that, one flat rate will be wrong at both ends. Write the assumption next to the input, on the Inputs sheet, so a reader can see it.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The cohort that looked like a leak.</strong> Cinderwell's operations manager saw 120 of month 1's 500 left at month 24 and called it a leak: three in four gone. The finance analyst redrew it as a curve from 100%. It fell by the same 6% every month, exactly what the plan assumed. The shape was as planned. The board's real question was whether 6% itself could come down. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the layer cake</span>
+      <h2>The layer cake: every cohort, stacked</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Put month 2's cohort on top of month 1's, month 3's on top of that, and so on. The height of the stack in any month is the number of subscribers. Each month adds a new layer of 500 at the top while every layer below shrinks by 6%.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Twenty-four cohorts stacked as bands. The bottom band, month 1&#x27;s 500, is shaded. The stack reaches 4,367 subscribers at month 12 and 6,446 at month 24, and a dashed line shows the level it heads for, 8,333. Beside the chart, three boxes: the one-line formula, that it equals the cohorts added up, and the revenue it gives.">
+        <defs>
+          <filter id="a3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3bA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a3bH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a3bI { font: 400 11px Inter, sans-serif; fill: #0F2A24; }
+          .a3bL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a3bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a3bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a3bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60.0 238.9 L82.6 239.6 L105.2 240.2 L127.8 240.8 L150.4 241.3 L173.0 241.8 L195.7 242.3 L218.3 242.8 L240.9 243.2 L263.5 243.6 L286.1 244.0 L308.7 244.4 L331.3 244.7 L353.9 245.0 L376.5 245.3 L399.1 245.6 L421.7 245.9 L444.3 246.1 L467.0 246.4 L489.6 246.6 L512.2 246.8 L534.8 247.0 L557.4 247.2 L580.0 247.3 L580.0 250.0 L557.4 250.0 L534.8 250.0 L512.2 250.0 L489.6 250.0 L467.0 250.0 L444.3 250.0 L421.7 250.0 L399.1 250.0 L376.5 250.0 L353.9 250.0 L331.3 250.0 L308.7 250.0 L286.1 250.0 L263.5 250.0 L240.9 250.0 L218.3 250.0 L195.7 250.0 L173.0 250.0 L150.4 250.0 L127.8 250.0 L105.2 250.0 L82.6 250.0 L60.0 250.0 Z" fill="#DBEEFB" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M82.6 228.4 L105.2 229.7 L127.8 231.0 L150.4 232.1 L173.0 233.2 L195.7 234.2 L218.3 235.1 L240.9 236.0 L263.5 236.9 L286.1 237.6 L308.7 238.4 L331.3 239.1 L353.9 239.7 L376.5 240.4 L399.1 240.9 L421.7 241.5 L444.3 242.0 L467.0 242.5 L489.6 242.9 L512.2 243.3 L534.8 243.7 L557.4 244.1 L580.0 244.5 L580.0 247.3 L557.4 247.2 L534.8 247.0 L512.2 246.8 L489.6 246.6 L467.0 246.4 L444.3 246.1 L421.7 245.9 L399.1 245.6 L376.5 245.3 L353.9 245.0 L331.3 244.7 L308.7 244.4 L286.1 244.0 L263.5 243.6 L240.9 243.2 L218.3 242.8 L195.7 242.3 L173.0 241.8 L150.4 241.3 L127.8 240.8 L105.2 240.2 L82.6 239.6 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M105.2 218.6 L127.8 220.5 L150.4 222.3 L173.0 223.9 L195.7 225.5 L218.3 227.0 L240.9 228.4 L263.5 229.7 L286.1 230.9 L308.7 232.0 L331.3 233.1 L353.9 234.1 L376.5 235.1 L399.1 236.0 L421.7 236.8 L444.3 237.6 L467.0 238.3 L489.6 239.0 L512.2 239.7 L534.8 240.3 L557.4 240.9 L580.0 241.4 L580.0 244.5 L557.4 244.1 L534.8 243.7 L512.2 243.3 L489.6 242.9 L467.0 242.5 L444.3 242.0 L421.7 241.5 L399.1 240.9 L376.5 240.4 L353.9 239.7 L331.3 239.1 L308.7 238.4 L286.1 237.6 L263.5 236.9 L240.9 236.0 L218.3 235.1 L195.7 234.2 L173.0 233.2 L150.4 232.1 L127.8 231.0 L105.2 229.7 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M127.8 209.4 L150.4 211.8 L173.0 214.1 L195.7 216.3 L218.3 218.3 L240.9 220.2 L263.5 222.0 L286.1 223.7 L308.7 225.3 L331.3 226.7 L353.9 228.1 L376.5 229.4 L399.1 230.7 L421.7 231.8 L444.3 232.9 L467.0 234.0 L489.6 234.9 L512.2 235.8 L534.8 236.7 L557.4 237.5 L580.0 238.2 L580.0 241.4 L557.4 240.9 L534.8 240.3 L512.2 239.7 L489.6 239.0 L467.0 238.3 L444.3 237.6 L421.7 236.8 L399.1 236.0 L376.5 235.1 L353.9 234.1 L331.3 233.1 L308.7 232.0 L286.1 230.9 L263.5 229.7 L240.9 228.4 L218.3 227.0 L195.7 225.5 L173.0 223.9 L150.4 222.3 L127.8 220.5 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M150.4 200.7 L173.0 203.7 L195.7 206.5 L218.3 209.1 L240.9 211.5 L263.5 213.8 L286.1 216.0 L308.7 218.0 L331.3 220.0 L353.9 221.8 L376.5 223.5 L399.1 225.1 L421.7 226.5 L444.3 228.0 L467.0 229.3 L489.6 230.5 L512.2 231.7 L534.8 232.8 L557.4 233.8 L580.0 234.8 L580.0 238.2 L557.4 237.5 L534.8 236.7 L512.2 235.8 L489.6 234.9 L467.0 234.0 L444.3 232.9 L421.7 231.8 L399.1 230.7 L376.5 229.4 L353.9 228.1 L331.3 226.7 L308.7 225.3 L286.1 223.7 L263.5 222.0 L240.9 220.2 L218.3 218.3 L195.7 216.3 L173.0 214.1 L150.4 211.8 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M173.0 192.6 L195.7 196.0 L218.3 199.3 L240.9 202.3 L263.5 205.2 L286.1 207.9 L308.7 210.4 L331.3 212.8 L353.9 215.0 L376.5 217.1 L399.1 219.1 L421.7 220.9 L444.3 222.7 L467.0 224.3 L489.6 225.8 L512.2 227.3 L534.8 228.7 L557.4 229.9 L580.0 231.1 L580.0 234.8 L557.4 233.8 L534.8 232.8 L512.2 231.7 L489.6 230.5 L467.0 229.3 L444.3 228.0 L421.7 226.5 L399.1 225.1 L376.5 223.5 L353.9 221.8 L331.3 220.0 L308.7 218.0 L286.1 216.0 L263.5 213.8 L240.9 211.5 L218.3 209.1 L195.7 206.5 L173.0 203.7 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M195.7 184.9 L218.3 188.8 L240.9 192.5 L263.5 195.9 L286.1 199.2 L308.7 202.2 L331.3 205.1 L353.9 207.8 L376.5 210.3 L399.1 212.7 L421.7 214.9 L444.3 217.0 L467.0 219.0 L489.6 220.9 L512.2 222.6 L534.8 224.3 L557.4 225.8 L580.0 227.3 L580.0 231.1 L557.4 229.9 L534.8 228.7 L512.2 227.3 L489.6 225.8 L467.0 224.3 L444.3 222.7 L421.7 220.9 L399.1 219.1 L376.5 217.1 L353.9 215.0 L331.3 212.8 L308.7 210.4 L286.1 207.9 L263.5 205.2 L240.9 202.3 L218.3 199.3 L195.7 196.0 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M218.3 177.7 L240.9 182.0 L263.5 186.1 L286.1 189.9 L308.7 193.6 L331.3 196.9 L353.9 200.1 L376.5 203.1 L399.1 205.9 L421.7 208.6 L444.3 211.1 L467.0 213.4 L489.6 215.6 L512.2 217.7 L534.8 219.6 L557.4 221.4 L580.0 223.1 L580.0 227.3 L557.4 225.8 L534.8 224.3 L512.2 222.6 L489.6 220.9 L467.0 219.0 L444.3 217.0 L421.7 214.9 L399.1 212.7 L376.5 210.3 L353.9 207.8 L331.3 205.1 L308.7 202.2 L286.1 199.2 L263.5 195.9 L240.9 192.5 L218.3 188.8 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M240.9 170.9 L263.5 175.7 L286.1 180.1 L308.7 184.3 L331.3 188.3 L353.9 192.0 L376.5 195.4 L399.1 198.7 L421.7 201.8 L444.3 204.7 L467.0 207.4 L489.6 210.0 L512.2 212.4 L534.8 214.6 L557.4 216.7 L580.0 218.7 L580.0 223.1 L557.4 221.4 L534.8 219.6 L512.2 217.7 L489.6 215.6 L467.0 213.4 L444.3 211.1 L421.7 208.6 L399.1 205.9 L376.5 203.1 L353.9 200.1 L331.3 196.9 L308.7 193.6 L286.1 189.9 L263.5 186.1 L240.9 182.0 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M263.5 164.6 L286.1 169.7 L308.7 174.5 L331.3 179.0 L353.9 183.3 L376.5 187.3 L399.1 191.1 L421.7 194.6 L444.3 197.9 L467.0 201.0 L489.6 204.0 L512.2 206.7 L534.8 209.3 L557.4 211.8 L580.0 214.1 L580.0 218.7 L557.4 216.7 L534.8 214.6 L512.2 212.4 L489.6 210.0 L467.0 207.4 L444.3 204.7 L421.7 201.8 L399.1 198.7 L376.5 195.4 L353.9 192.0 L331.3 188.3 L308.7 184.3 L286.1 180.1 L263.5 175.7 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M286.1 158.6 L308.7 164.1 L331.3 169.2 L353.9 174.1 L376.5 178.6 L399.1 182.9 L421.7 186.9 L444.3 190.7 L467.0 194.3 L489.6 197.6 L512.2 200.8 L534.8 203.7 L557.4 206.5 L580.0 209.1 L580.0 214.1 L557.4 211.8 L534.8 209.3 L512.2 206.7 L489.6 204.0 L467.0 201.0 L444.3 197.9 L421.7 194.6 L399.1 191.1 L376.5 187.3 L353.9 183.3 L331.3 179.0 L308.7 174.5 L286.1 169.7 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M308.7 152.9 L331.3 158.8 L353.9 164.2 L376.5 169.4 L399.1 174.2 L421.7 178.8 L444.3 183.0 L467.0 187.1 L489.6 190.8 L512.2 194.4 L534.8 197.7 L557.4 200.9 L580.0 203.8 L580.0 209.1 L557.4 206.5 L534.8 203.7 L512.2 200.8 L489.6 197.6 L467.0 194.3 L444.3 190.7 L421.7 186.9 L399.1 182.9 L376.5 178.6 L353.9 174.1 L331.3 169.2 L308.7 164.1 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M331.3 147.7 L353.9 153.8 L376.5 159.6 L399.1 165.0 L421.7 170.1 L444.3 174.9 L467.0 179.4 L489.6 183.6 L512.2 187.6 L534.8 191.4 L557.4 194.9 L580.0 198.2 L580.0 203.8 L557.4 200.9 L534.8 197.7 L512.2 194.4 L489.6 190.8 L467.0 187.1 L444.3 183.0 L421.7 178.8 L399.1 174.2 L376.5 169.4 L353.9 164.2 L331.3 158.8 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M353.9 142.7 L376.5 149.1 L399.1 155.2 L421.7 160.9 L444.3 166.2 L467.0 171.2 L489.6 176.0 L512.2 180.4 L534.8 184.6 L557.4 188.5 L580.0 192.2 L580.0 198.2 L557.4 194.9 L534.8 191.4 L512.2 187.6 L489.6 183.6 L467.0 179.4 L444.3 174.9 L421.7 170.1 L399.1 165.0 L376.5 159.6 L353.9 153.8 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M376.5 138.0 L399.1 144.7 L421.7 151.1 L444.3 157.0 L467.0 162.6 L489.6 167.8 L512.2 172.7 L534.8 177.4 L557.4 181.7 L580.0 185.8 L580.0 192.2 L557.4 188.5 L534.8 184.6 L512.2 180.4 L489.6 176.0 L467.0 171.2 L444.3 166.2 L421.7 160.9 L399.1 155.2 L376.5 149.1 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M399.1 133.6 L421.7 140.6 L444.3 147.2 L467.0 153.3 L489.6 159.1 L512.2 164.6 L534.8 169.7 L557.4 174.5 L580.0 179.1 L580.0 185.8 L557.4 181.7 L534.8 177.4 L512.2 172.7 L489.6 167.8 L467.0 162.6 L444.3 157.0 L421.7 151.1 L399.1 144.7 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M421.7 129.5 L444.3 136.7 L467.0 143.5 L489.6 149.9 L512.2 155.9 L534.8 161.6 L557.4 166.9 L580.0 171.9 L580.0 179.1 L557.4 174.5 L534.8 169.7 L512.2 164.6 L489.6 159.1 L467.0 153.3 L444.3 147.2 L421.7 140.6 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M444.3 125.6 L467.0 133.1 L489.6 140.1 L512.2 146.7 L534.8 152.9 L557.4 158.7 L580.0 164.2 L580.0 171.9 L557.4 166.9 L534.8 161.6 L512.2 155.9 L489.6 149.9 L467.0 143.5 L444.3 136.7 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M467.0 122.0 L489.6 129.6 L512.2 136.9 L534.8 143.7 L557.4 150.0 L580.0 156.0 L580.0 164.2 L557.4 158.7 L534.8 152.9 L512.2 146.7 L489.6 140.1 L467.0 133.1 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M489.6 118.5 L512.2 126.4 L534.8 133.8 L557.4 140.8 L580.0 147.4 L580.0 156.0 L557.4 150.0 L534.8 143.7 L512.2 136.9 L489.6 129.6 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M512.2 115.3 L534.8 123.4 L557.4 131.0 L580.0 138.1 L580.0 147.4 L557.4 140.8 L534.8 133.8 L512.2 126.4 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M534.8 112.3 L557.4 120.5 L580.0 128.3 L580.0 138.1 L557.4 131.0 L534.8 123.4 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M557.4 109.4 L580.0 117.9 L580.0 128.3 L557.4 120.5 Z" fill="#F2FAF7" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M577.0 117.9 L583.0 117.9 L583.0 106.8 L577.0 106.8 Z" fill="#D1EDE4" stroke="#46605A" stroke-width="0.7"/>
+          <path d="M60 64.8 L580 64.8" fill="none" stroke-dasharray="6 5"/>
+          <path d="M56 252 L584 252" fill="none"/>
+          <circle cx="308.7" cy="153.0" r="4" fill="#065F46"/>
+          <circle cx="580.0" cy="106.8" r="4" fill="#065F46"/>
+          <rect x="620" y="50" width="230" height="58" rx="10" fill="#FFFFFF"/>
+          <rect x="620" y="124" width="230" height="58" rx="10" fill="#DBEEFB"/>
+          <rect x="620" y="198" width="230" height="72" rx="10" fill="#FFFFFF"/>
+        </g>
+        <text class="a3bA" x="40" y="30">24 MONTHLY COHORTS, STACKED</text>
+        <text class="a3bS" x="60" y="56">levels off towards 500 / 6% = 8,333</text>
+        <text class="a3bS" x="60" y="270">month 1</text>
+        <text class="a3bL" x="308.7" y="270" text-anchor="middle">month 12: 4,367</text>
+        <text class="a3bL" x="580" y="270" text-anchor="end">month 24: 6,446</text>
+        <text class="a3bH" x="632" y="75.0">One formula a month</text>
+        <text class="a3bS" x="632" y="91.0">end = start x (1 - 6%) + 500</text>
+        <text class="a3bH" x="632" y="149.0">The same as the layers</text>
+        <text class="a3bI" x="632" y="165.0">every cohort still there, added up</text>
+        <text class="a3bH" x="632" y="222.5">Revenue</text>
+        <text class="a3bS" x="632" y="238.5">subscribers x £24: £12,000 in</text>
+        <text class="a3bS" x="632" y="253.5">month 1, £154,700 in month 24</text>
+        <text class="a3bN" x="40" y="300">Constructed Cinderwell base case. Shaded band: month 1's 500. Every later band is a later month's 500.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - each month adds a layer; the stack levels off at new / cancel</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two ways to the same number<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Calculations sheet does not keep 24 separate cohorts. It keeps one line: subscribers at the end of the month = subscribers at the start x (1 - cancellation rate) + new subscribers. Because every layer shrinks by the same 6%, that one line is exactly the layers added up.</p><pre class="fmd-code"><code>E5   =Inputs!$C$6/Inputs!$C$7     new subscribers, people
+E6   =IF(E$3=1,0,D9)              start of month, people
+E7   =E6*Inputs!$C$8              cancellations, people
+E9   =E6-E7+E5                    end of month, people</code></pre><p class="fmd-codenote">E9 = start - start x 6% + new = start x (1 - 6%) + new. The same formulas run across all 24 months, as in session 2.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Where the line goes, and the revenue on it<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The stack reaches <strong>4,367</strong> subscribers in month 12 and <strong>6,446</strong> in month 24. It levels off at 500 / 0.06 = <strong>8,333</strong>. At that size, 6% of the stack is 500 people a month, as many as join, so the stack stops growing.</p><p>Revenue is subscribers x £24 (row 11, =E9*Inputs!$C$9): <strong>£12,000</strong> in month 1, <strong>£154,700</strong> in month 24, and <strong>£2,376,367</strong> over the 24 months. Revenue grows because the stack grows; no growth rate is typed in anywhere.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A check that compares the two ways<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Checks sheet uses the layers to test the line. Adding up 24 layers of 500 that each shrink by 6% has a short formula: 500 x (1 - 0.94<sup>24</sup>) / 0.06, which is 6,446. Check 1 compares that with the month-24 cell on the Calculations sheet.</p><pre class="fmd-code"><code>Checks!C4  =ABS(Calculations!AB9-Inputs!C6/Inputs!C7
+            *(1-(1-Inputs!C8)^Calculations!AB3)/Inputs!C8)&lt;0.001</code></pre><p class="fmd-codenote">One formula in the workbook, shown here on two lines. It says TRUE while the subscriber line is built correctly. Session 6 shows how a check can be broken.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Why growth slows.</strong> Cinderwell's board asked why the subscriber line rises more slowly each month although marketing stays at £30,000. The finance analyst pointed at the layer cake. Every month still adds 500. But in month 13, 6% of the 4,367 already there is 262 people leaving, and the bigger the stack, the more leave. Near 8,333, the leavers match the joiners. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the monthly vs yearly trap</span>
+      <h2>The monthly and yearly trap</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Cancellation data often arrives as a yearly figure: half of our subscribers cancel within a year. The model needs a monthly rate. Dividing by 12 looks right and is wrong, because each month's cancellations come from a smaller group than the month before.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: two curves for the share of one cohort still there over 12 months. The divide-by-12 rate of 4.17 percent a month ends at 60 percent kept; the converted rate of 5.61 percent ends at 50 percent, matching the data. Right: 24-month revenue of 2,673,166 pounds with the divided rate against 2,434,636 pounds with the converted rate, overstated by 238,530 pounds or 9.8 percent.">
+        <defs>
+          <filter id="a3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3cA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a3cL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a3cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a3cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a3cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a3cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 150 L440 150" fill="none" stroke-dasharray="6 5" stroke="#BFD9D1"/>
+          <path d="M60.0 60.0 L91.7 67.5 L123.3 74.7 L155.0 81.6 L186.7 88.2 L218.3 94.5 L250.0 100.6 L281.7 106.4 L313.3 111.9 L345.0 117.3 L376.7 122.4 L408.3 127.3 L440.0 132.0" fill="none" stroke="#991B1B" stroke-width="2.6"/>
+          <path d="M60.0 60.0 L91.7 70.1 L123.3 79.6 L155.0 88.6 L186.7 97.1 L218.3 105.2 L250.0 112.7 L281.7 119.9 L313.3 126.6 L345.0 133.0 L376.7 139.0 L408.3 144.6 L440.0 150.0" fill="none" stroke="#065F46" stroke-width="2.6"/>
+          <path d="M56 242 L444 242" fill="none"/>
+          <rect x="640" y="62" width="200" height="24" rx="6" fill="#FEF2F2"/>
+          <rect x="640" y="122" width="182" height="24" rx="6" fill="#DBEEFB"/>
+        </g>
+        <text class="a3cA" x="40" y="30">SHARE OF ONE COHORT STILL THERE</text>
+        <text class="a3cS" x="50" y="64" text-anchor="end">100%</text>
+        <text class="a3cS" x="50" y="154" text-anchor="end">50%</text>
+        <text class="a3cS" x="50" y="246" text-anchor="end">0%</text>
+        <text class="a3cS" x="60" y="260">joined</text>
+        <text class="a3cS" x="250" y="260" text-anchor="middle">6 months</text>
+        <text class="a3cS" x="440" y="260" text-anchor="end">12 months</text>
+        <text class="a3cR" x="452" y="134">divide by 12: 60% kept</text>
+        <text class="a3cL" x="452" y="156">convert: 50% kept</text>
+        <text class="a3cA" x="640" y="30">REVENUE OVER 24 MONTHS</text>
+        <text class="a3cS" x="640" y="54">divide by 12, 4.17%: £2,673,166</text>
+        <text class="a3cS" x="640" y="114">convert, 5.61%: £2,434,636</text>
+        <text class="a3cR" x="640" y="176">overstated by £238,530 (9.8%)</text>
+        <text class="a3cS" x="640" y="200">subscribers at month 24:</text>
+        <text class="a3cS" x="640" y="216">7,679 against 6,681</text>
+        <text class="a3cN" x="40" y="290">Constructed. 50% of subscribers cancel within a year; every other driver at Cinderwell's base.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - dividing a yearly rate by 12 keeps too many subscribers</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Dividing by 12 keeps too many<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Suppose 50% of subscribers cancel within a year. Divide by 12 and you get 4.17% a month. Keep 95.83% twelve times over and <strong>60%</strong> are still there after a year, not 50%. The rate is too low.</p><p>Convert instead: the monthly rate is 1 - (1 - 50%) to the power 1/12, which is <strong>5.61%</strong> a month. Keep 94.39% twelve times over and exactly <strong>50%</strong> remain. In a spreadsheet, the 1/12 is a universal constant, which FAST allows in a formula; the 50% is a driver and belongs in an input cell.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the trap does to Cinderwell<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Run Cinderwell with each rate, every other driver at base. With 4.17%, the model shows <strong>7,679</strong> subscribers at month 24 and <strong>£2,673,166</strong> of revenue over 24 months. With 5.61%, it shows <strong>6,681</strong> and <strong>£2,434,636</strong>. The divided rate overstates revenue by <strong>£238,530, or 9.8%</strong>, from one line of arithmetic.</p><p>The same trap works the other way: multiplying a monthly rate by 12 to report a yearly one overstates how many leave.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A second view: compounding can still overstate<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>The usual rule.</strong> Compounding, as above, is the standard arithmetic fix, and it is what Cinderwell's model uses.</p><p><strong>A second view.</strong> A 2026 article by Malek Damiri on HackerNoon, a platform where contributors publish their own posts, agrees: "compound, don't multiply." It then adds: "But that's the small error." Its point is that in a growing business "the customers who churn in a typical month are not the customers you had at the start of the year." In its own simulation, even the compounded figure overstated the yearly churn of a start-of-year cohort. Churn is another word for cancellations. It is one contributor's argument, and no professional body's view was found. When you have real cohort data, measure each cohort's yearly loss directly.</p><p>If you need to predict next year's cancellation rate from past months, that is a forecasting job: see <a href="https://phoebefu6.github.io/learn-timeseries-forecasting-with-phoebe/">Time-series Forecasting</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>About 22%, not 24%.</strong> In his guide to subscription metrics, Skok writes: "At 2% monthly churn, you are losing about 22% of your revenue every year." Two percent times 12 would be 24%. His "about 22%" is the compounded figure: 1 - 0.98<sup>12</sup> = 21.5%. He does not show the formula, but his number follows it, and the difference between 22% and 24% is the same trap at a smaller rate.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Build the layer cake</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use the layer cake below to see what each cancellation rate does, then spring the yearly trap on purpose. Then find the same lines in the starter workbook, and build four months of cohorts by hand.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: try three cancellation rates, try the two ways of converting a yearly figure, read the cohort lines in the starter workbook, and build four months of cohorts on paper.">
+        <defs>
+          <filter id="a3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a3dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a3dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a3dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(40 34) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#DBEEFB"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <rect x="122" y="46" width="50" height="14" rx="6" fill="#D1EDE4"/>
+          <rect x="122" y="68" width="36" height="14" rx="6" fill="#D1EDE4"/>
+          <rect x="122" y="90" width="22" height="14" rx="6" fill="#D1EDE4"/>
+          <path d="M190 74 L230 74" marker-end="url(#a3dAr)"/>
+          <rect x="244" y="40" width="120" height="18" rx="6" fill="#FEF2F2"/>
+          <rect x="244" y="70" width="104" height="18" rx="6" fill="#DBEEFB"/>
+          <path d="M380 74 L420 74" marker-end="url(#a3dAr)"/>
+          <rect x="432" y="36" width="150" height="18" fill="#DCEBE6"/><rect x="432" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="462" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="492" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="522" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="552" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="432" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="462" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="492" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="522" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="552" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="432" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="462" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="492" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="522" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="552" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="432" y="108" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="462" y="108" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="492" y="108" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="522" y="108" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="552" y="108" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="432" y="36" width="150" height="90" fill="none"/>
+          <path d="M598 74 L638 74" marker-end="url(#a3dAr)"/>
+          <path d="M652 30 L700 30 L716 46 L716 118 L652 118 Z" fill="#FFFFFF"/><path d="M700 30 L700 46 L716 46"/><path d="M664 60 L704 60" stroke="#46605A" stroke-width="1.4"/><path d="M664 73 L690 73" stroke="#46605A" stroke-width="1.4"/><path d="M664 86 L704 86" stroke="#46605A" stroke-width="1.4"/><path d="M664 99 L690 99" stroke="#46605A" stroke-width="1.4"/>
+          <g transform="translate(740 44) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+        </g>
+        <text class="a3dL" x="105" y="156" text-anchor="middle">Three rates</text>
+        <text class="a3dS" x="105" y="174" text-anchor="middle">6 min</text>
+        <text class="a3dL" x="304" y="156" text-anchor="middle">The yearly trap</text>
+        <text class="a3dS" x="304" y="174" text-anchor="middle">5 min</text>
+        <text class="a3dL" x="507" y="156" text-anchor="middle">Read the workbook</text>
+        <text class="a3dS" x="507" y="174" text-anchor="middle">6 min</text>
+        <text class="a3dL" x="720" y="156" text-anchor="middle">Four months by hand</text>
+        <text class="a3dS" x="720" y="174" text-anchor="middle">5 min</text>
+        <text class="a3dN" x="30" y="222">Subscribers are a stack of groups; the monthly rate decides how fast each group shrinks.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - try it, trap it, read it, build it by hand</figcaption>
+    </figure>
+
+    <div id="fmd-bench" data-mode="cohort"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Three rates.</strong> Six minutes. In the exercise above, press <em>4%</em>, <em>6%</em> and <em>8%</em> in turn. For each, write down the four numbers it shows: subscribers at month 24, revenue over 24 months, still there after 12 months, and where the stack levels off. Then say in one line why the level moves more than the month-24 number.</p>
+        <div class="prompt-box good"><span class="label">★ The three rates, after you have tried</span>          month 24   revenue      after 12   levels
+4%        7,807      £2,702,975   61%        12,500
+6%        6,446      £2,376,367   48%         8,333
+8%        5,405      £2,108,183   37%         6,250
+
+The level is 500 / rate, reached only after
+many years. In 24 months the stack is still
+climbing, so month 24 moves less than the
+level does.</div>
+      </div>
+      <div class="step">
+        <p><strong>The yearly trap.</strong> Five minutes. Now the data says 50% cancel within a year. Press <em>Divide by 12: 4.2% a month</em> and read the message. Then press <em>Convert: 5.6% a month</em>. Write down how much the first one overstates 24-month revenue, and why.</p>
+        <div class="prompt-box good"><span class="label">★ The trap, after you have tried</span>Divide by 12   4.17% a month keeps 60% after
+               a year, not 50%
+               month 24: 7,679 subscribers
+               revenue £2,673,166
+Convert        1 - (1 - 50%)^(1/12) = 5.61%
+               keeps exactly 50%
+               month 24: 6,681, revenue £2,434,636
+Overstated     £238,530, or 9.8%</div>
+      </div>
+      <div class="step">
+        <p><strong>Read the workbook.</strong> Six minutes. Open <code>cinderwell-model.xlsx</code> from <a href="https://github.com/phoebefu6/learn-financial-modelling-with-phoebe/tree/main/starter">the starter</a> in Excel, Google Sheets or Numbers. On the Calculations sheet, read rows 5 to 11 for months 1, 12 and 24. Find Checks C4. Then type =1-(1-50%)^(1/12) in Inputs F8, the base cancellation rate, read AB9 and D11, and type 6% back. On paper: skip to step 4.</p>
+        <div class="prompt-box good"><span class="label">★ What the workbook shows, after you have tried</span>Row 9, end of month   E 500   P 4,367   AB 6,446
+Row 11, revenue       E £12,000   AB £154,700
+D11, 24-month total   £2,376,367
+Checks C4             TRUE: row 9 matches the
+                      cohort formula
+
+With 5.61% in F8      AB9 6,681  (typing 5.61%
+                      itself gives 6,683)
+                      D11 £2,434,636
+                      Checks C4 still TRUE</div>
+      </div>
+      <div class="step">
+        <p><strong>Four months by hand.</strong> Five minutes. Draw a table: one row for each month's cohort, one column for each calendar month. Fill in months 1 to 4 for Cinderwell, 500 joining each month at 6%, and add each column. Then do the same for a subscription you know, with its own numbers.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's first four months</span>                   month 1   2     3       4
+joined in month 1  500       470   442     415
+joined in month 2            500   470     442
+joined in month 3                  500     470
+joined in month 4                          500
+subscribers        500       970   1,412   1,827
+
+Each column is the stack; each row is a
+cohort. Workbook row 9 gives the same totals.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A cohort build that flatters</span>50% cancel within a year, so 4.2% a month.
+One flat rate, with no note of where it came from.
+No check against the cohort formula.
+
+Subscribers at month 24: 7,679.
+Revenue over 24 months: £2,673,166. Approved?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>For a subscription you know, write down how its cancellation figure is reported: per month, per year, or per cohort.</li>
+      <li>If it is yearly, convert it to a monthly rate with 1 - (1 - yearly)^(1/12), and write next to it what dividing by 12 would have given.</li>
+      <li>Build four months of the layer cake for it by hand, as in step 4, and work out where its stack would level off: new each month / monthly rate.</li>
+      <li>Write one sentence on whether one flat rate is fair for that business, or whether early months lose more. Session 4 turns the rate into lifetime value.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Billing data says 30% of subscribers cancel within a year. Which monthly rate belongs in the model?</p>
+      <button class="qopt" type="button">A · 2.5%, because 30% divided by 12 is 2.5%</button>
+      <button class="qopt" type="button">B · About 2.9%, from 1 - (1 - 30%) to the power 1/12</button>
+      <button class="qopt" type="button">C · 30%, entered in the model as a yearly rate</button>
+      <button class="qopt" type="button">D · 3.0%, rounded up from 2.5% to be safe</button>
+      <p class="qwhy">Dividing by 12 keeps too many subscribers, because each month's cancellations come from a smaller group. Converting gives the monthly rate that leaves exactly 70% after a year.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Marketing and the 6% rate stay the same. Why does Cinderwell's subscriber line flatten out?</p>
+      <button class="qopt" type="button">A · Marketing loses its effect after the first year</button>
+      <button class="qopt" type="button">B · The model caps subscribers at a fixed number</button>
+      <button class="qopt" type="button">C · Later cohorts are smaller than earlier ones</button>
+      <button class="qopt" type="button">D · 6% of a bigger stack is more people, until leavers equal the 500 joiners</button>
+      <p class="qwhy">Every month still adds 500. As the stack grows, 6% of it is a bigger number, and near 500 / 0.06 = 8,333 the leavers match the joiners.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · Which statement is fair to both the compounding rule and the HackerNoon piece?</p>
+      <button class="qopt" type="button">A · Compounding fixes dividing by 12; one 2026 contributor argues it can still overstate a cohort's yearly churn</button>
+      <button class="qopt" type="button">B · Compounding is wrong, so divide by 12 instead</button>
+      <button class="qopt" type="button">C · The HackerNoon piece is a professional standard that replaces compounding</button>
+      <button class="qopt" type="button">D · Both say a yearly rate can go straight into a monthly model</button>
+      <p class="qwhy">Compounding is the standard arithmetic fix. The HackerNoon article, a contributor post, adds a second view about growing businesses. Use compounding, and measure cohorts directly when you have the data.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A cohort is a group of customers; cohorts that joined in a particular month; 2% monthly is about 22% a year</span><span class="note">David Skok, SaaS Metrics 2.0, For Entrepreneurs, 2013. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Retention by cohort: month 1 = 100% of installed base</span><span class="note">a16z, 16 Startup Metrics, 21 August 2015. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Compound, don't multiply; compounding can still overstate a cohort's yearly churn in a growing base</span><span class="note">Malek Damiri, Monthly churn times 12 is not annual churn, HackerNoon, 27 November 2026, a contributor platform. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Every number in the exercise, the trap and the workbook</span><span class="note">Calculated in the page from Cinderwell's drivers. A separate Python program and the starter workbook, recalculated in a spreadsheet app, give the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Cohort</b><span>The subscribers who joined in one month.</span></div>
+      <div class="cheat-item"><b>Retention curve</b><span>Each cohort starts at 100%.</span></div>
+      <div class="cheat-item"><b>One line</b><span>End = start x (1 - rate) + new.</span></div>
+      <div class="cheat-item"><b>Levels off</b><span>New / monthly rate: 8,333.</span></div>
+      <div class="cheat-item"><b>Yearly to monthly</b><span>1 - (1 - yearly)^(1/12).</span></div>
+      <div class="cheat-item"><b>Never</b><span>Divide a yearly rate by 12.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The subscriber line and its revenue are built. Session 4 asks what each subscriber is worth: what one leaves each month, what it cost to win them, how long to earn that back, and the lifetime value that the 6% rate decides.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a2-a-layout-a-reader-can-follow.html">← Prev: A layout a reader can follow</a> &nbsp;·&nbsp; <a href="a4-unit-economics.html">Next: Unit economics →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

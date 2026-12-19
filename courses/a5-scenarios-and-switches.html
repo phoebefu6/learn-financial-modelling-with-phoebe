@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. Move several drivers together to describe one possible future, or move one or two and hold the rest still. Build one switch that runs Cinderwell&#x27;s low, base and high cases through the same model, then read a table that moves price and cancellations at once.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Scenarios and switches - learn financial modelling with phoebe">
+<meta property="og:description" content="Session 5 of 6. Move several drivers together to describe one possible future, or move one or two and hold the rest still. Build one switch that runs Cinderwell&#x27;s low, base and high cases through the same model, then read a table that moves price and cancellations at once.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/courses/a5-scenarios-and-switches.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scenarios and switches - learn financial modelling with phoebe">
+<meta name="twitter:description" content="Session 5 of 6. Move several drivers together to describe one possible future, or move one or two and hold the rest still. Build one switch that runs Cinderwell&#x27;s low, base and high cases through the same model, then read a table that moves price and cancellations at once.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-financial-modelling-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 5 · Scenarios and switches - learn financial modelling with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-financial-modelling-with-phoebe</a> / Session 5 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Financial Modelling · Session 5 of 6</div>
+    <h1>Scenarios and <span class="accent">switches</span></h1>
+    <p class="sub">Session 4 held every other driver still while one moved. Real drivers do not wait their turn: a bad year raises the cost of winning subscribers and the share who leave at the same time. This session tests drivers together, with one switch and one table.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Analysts, finance staff and founders who use spreadsheets</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Scenario or sensitivity, one switch, two drivers at a time</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: One switch, three cases</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">The example is still <strong>Cinderwell, a constructed plant-subscription business</strong>; its numbers and stories are made up for teaching. The standards and articles quoted here are real, and were read on 19 December 2026. A <strong>scenario</strong> moves several drivers together to describe one possible future. A <strong>sensitivity</strong> moves one or two drivers and holds the rest still. A <strong>switch</strong> is one input cell that picks which scenario the whole model uses.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with Cinderwell's low, base and high cases and what each says, a way to read a two-driver table from its edge, and a low, base and high column set for a model of your own.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers scenario or sensitivity</span>
+      <h2>Scenario or sensitivity: two different questions</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A sensitivity asks: what if only this changes? A scenario asks: what if this kind of year happens? The first moves one or two drivers and holds the rest. The second moves several drivers together, because in that year they would move together.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: Cinderwell&#x27;s seven drivers in a grid with low, base and high columns. In the low column, CAC, cancel rate and cost per box are shaded; in the high column, price is shaded too. A dial beside it picks one column. Right: the same drivers in one column, with only price and cancel rate shaded and the other five held at base.">
+        <defs>
+          <filter id="a5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a5aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a5aA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a5aN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a5aS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a5aSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="130" y="48" width="162" height="22" fill="#DCEBE6"/><rect x="130" y="70" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="184" y="70" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="70" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="92" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="184" y="92" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="92" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="130" y="114" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="184" y="114" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="114" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="130" y="136" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="184" y="136" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="136" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="130" y="158" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="184" y="158" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="158" width="54" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="130" y="180" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="184" y="180" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="180" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="202" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="184" y="202" width="54" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="238" y="202" width="54" height="22" fill="#FFFFFF" stroke-width="1.2"/><rect x="130" y="48" width="162" height="176" fill="none"/>
+          <path d="M318 115 L298 115" marker-end="url(#a5aAr)"/>
+          <g transform="translate(326 80) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#FFFFFF"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M440 40 L440 230" fill="none" stroke-dasharray="6 5"/>
+          <rect x="550" y="48" width="80" height="22" fill="#DCEBE6"/><rect x="550" y="70" width="80" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="550" y="92" width="80" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="550" y="114" width="80" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="550" y="136" width="80" height="22" fill="#DBEEFB" stroke-width="1.2"/><rect x="550" y="158" width="80" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="550" y="180" width="80" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="550" y="202" width="80" height="22" fill="#D1EDE4" stroke-width="1.2"/><rect x="550" y="48" width="80" height="176" fill="none"/>
+        </g>
+        <text class="a5aA" x="40" y="24">SCENARIO: SEVERAL DRIVERS MOVE TOGETHER</text>
+        <text class="a5aS" x="157" y="42" text-anchor="middle">Low</text>
+        <text class="a5aS" x="211" y="42" text-anchor="middle">Base</text>
+        <text class="a5aS" x="265" y="42" text-anchor="middle">High</text>
+        <text class="a5aS" x="40" y="85">Marketing</text>
+        <text class="a5aS" x="40" y="107">CAC</text>
+        <text class="a5aS" x="40" y="129">Cancel rate</text>
+        <text class="a5aS" x="40" y="151">Price</text>
+        <text class="a5aS" x="40" y="173">Cost per box</text>
+        <text class="a5aS" x="40" y="195">Fee</text>
+        <text class="a5aS" x="40" y="217">Fixed costs</text>
+        <text class="a5aS" x="361" y="172" text-anchor="middle">one switch</text>
+        <text class="a5aS" x="361" y="188" text-anchor="middle">picks a column</text>
+        <text class="a5aA" x="470" y="24">SENSITIVITY: ONE OR TWO MOVE</text>
+        <text class="a5aS" x="590" y="42" text-anchor="middle">Test</text>
+        <text class="a5aS" x="470" y="85">Marketing</text>
+        <text class="a5aS" x="470" y="107">CAC</text>
+        <text class="a5aS" x="470" y="129">Cancel rate</text>
+        <text class="a5aS" x="470" y="151">Price</text>
+        <text class="a5aS" x="470" y="173">Cost per box</text>
+        <text class="a5aS" x="470" y="195">Fee</text>
+        <text class="a5aS" x="470" y="217">Fixed costs</text>
+        <text class="a5aS" x="644" y="118">moved: cancel rate</text>
+        <text class="a5aS" x="644" y="140">and price</text>
+        <text class="a5aS" x="644" y="196">the other five</text>
+        <text class="a5aS" x="644" y="212">held at base</text>
+        <text class="a5aS" x="40" y="254">Low moves CAC, cancel rate and cost; high moves price as well.</text>
+        <text class="a5aS" x="470" y="254">Each answer says: if only this changed.</text>
+        <text class="a5aN" x="40" y="288">Constructed Cinderwell drivers. Shaded pale blue: the drivers that move.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a scenario moves several drivers at once; a sensitivity moves one or two</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Two words, two jobs<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The Corporate Finance Institute (CFI), a training provider, defines both in two articles by Tim Vipond, April 2020. Scenario analysis is "examining and evaluating possible events or scenarios that could take place in the future". Sensitivity analysis shows "how the different values of a set of independent variables affect a specific dependent variable": one output, a few inputs. CFI adds: "It is important not to confuse Financial Sensitivity Analysis with Financial Scenario Analysis."</p><p>A sensitivity tells you which driver the answer leans on. A scenario tells you what happens to the business in one kind of year.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Cinderwell's three cases<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Driver</th><th>Low</th><th>Base</th><th>High</th></tr></thead>
+          <tbody>
+            <tr><td>Cost to win one subscriber (CAC)</td><td>£75</td><td>£60</td><td>£50</td></tr>
+            <tr><td>Monthly cancellation rate</td><td>8%</td><td>6%</td><td>4.5%</td></tr>
+            <tr><td>Price per box</td><td>£24</td><td>£24</td><td>£26</td></tr>
+            <tr><td>Cost per box</td><td>£14</td><td>£13</td><td>£12.50</td></tr>
+            <tr><td>Marketing, fee, fixed costs, cash at the start</td><td>same</td><td>same</td><td>same</td></tr>
+          </tbody>
+        </table><p>Each case tells one story. Low: ads cost more, more subscribers leave, and the supplier raises prices. High: word of mouth lowers CAC, subscribers stay longer, and the brand can charge £26. The marketing spend stays at £30,000 a month in all three, so CAC alone sets how many subscribers it wins: 400 a month in the low case, 600 in the high.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why test drivers together<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Session 4 quoted Bill Gurley, an investor at Benchmark, writing in 2012 that the inputs of the LTV formula "are interdependent not independent". A scenario takes that seriously: when ad prices rise, the subscribers they win are often the ones who leave sooner.</p><p>The numbers show the gap. Raise CAC to £75 alone and payback is 7.3 months. In the low case, where box cost and cancellations move too, it is 8.1. Raise cancellations to 8% alone and the lowest cash in 24 months is still £115,740. In the low case it is -£99,869.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The standard asks for an engine.</strong> The ICAEW Financial Modelling Code, from the professional body for chartered accountants in England and Wales, says: "The aim of the builder should be to provide 'an engine' through which alternative scenarios and sensitivities can be passed." The model stays the same; only the inputs change. Part 2 builds that engine for Cinderwell with one cell.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers one switch</span>
+      <h2>One switch, one model, three cases</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Put the low, base and high values side by side on the Inputs sheet. Add one cell that says which case to use. Every formula in the model reads the chosen column, so the same formulas run all three cases.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the Inputs sheet as a grid with columns C to G. Cell C4 is shaded: it holds 2. Column F, the base values, is shaded, and a curved arrow carries it into column C, the values the model uses. Right: a bar chart of the lowest cash in 24 months for each case: low minus 99,869 pounds in month 24, base 147,969 pounds in month 13, high 259,507 pounds in month 7.">
+        <defs>
+          <filter id="a5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a5bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a5bA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a5bL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a5bN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a5bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a5bS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a5bSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="50" width="250" height="20" fill="#DCEBE6"/><rect x="40" y="70" width="50" height="20" fill="#DBEEFB" stroke-width="1.2"/><rect x="90" y="70" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="70" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="70" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="240" y="70" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="90" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="90" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="90" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="90" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="90" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="110" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="110" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="110" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="110" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="110" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="130" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="130" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="130" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="130" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="130" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="150" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="150" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="150" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="150" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="150" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="170" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="170" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="170" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="170" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="170" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="190" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="190" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="190" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="190" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="190" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="210" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="210" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="210" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="210" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="210" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="230" width="50" height="20" fill="#F2FAF7" stroke-width="1.2"/><rect x="90" y="230" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="140" y="230" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="190" y="230" width="50" height="20" fill="#D1EDE4" stroke-width="1.2"/><rect x="240" y="230" width="50" height="20" fill="#FFFFFF" stroke-width="1.2"/><rect x="40" y="50" width="250" height="200" fill="none"/>
+          <path d="M215 256 C215 284 65 284 65 260" fill="none" marker-end="url(#a5bAr)"/>
+          <path d="M302 144 L366 144" marker-end="url(#a5bAr)"/>
+          <path d="M380 190 L740 190" fill="none"/>
+          <rect x="400" y="190" width="80" height="46" rx="6" fill="#FEF2F2"/>
+          <rect x="520" y="122" width="80" height="68" rx="6" fill="#D1EDE4"/>
+          <rect x="640" y="70" width="80" height="120" rx="6" fill="#D1EDE4"/>
+        </g>
+        <text class="a5bA" x="40" y="24">INPUTS SHEET</text>
+        <text class="a5bS" x="65" y="44" text-anchor="middle">C</text>
+        <text class="a5bS" x="115" y="44" text-anchor="middle">D</text>
+        <text class="a5bS" x="165" y="44" text-anchor="middle">E</text>
+        <text class="a5bS" x="215" y="44" text-anchor="middle">F</text>
+        <text class="a5bS" x="265" y="44" text-anchor="middle">G</text>
+        <text class="a5bS" x="32" y="84" text-anchor="end">4</text>
+        <text class="a5bS" x="32" y="155" text-anchor="end">6-13</text>
+        <text class="a5bL" x="40" y="300">=CHOOSE($C$4,E6,F6,G6)</text>
+        <text class="a5bS" x="40" y="316">C4 = 2, so column C takes F, the base</text>
+        <text class="a5bS" x="334" y="132" text-anchor="middle">C4 = 1, 2, 3</text>
+        <text class="a5bA" x="390" y="24">LOWEST CASH IN 24 MONTHS</text>
+        <text class="a5bS" x="750" y="194">£0</text>
+        <text class="a5bR" x="440" y="256" text-anchor="middle">-£99,869</text>
+        <text class="a5bL" x="560" y="114" text-anchor="middle">£147,969</text>
+        <text class="a5bL" x="680" y="62" text-anchor="middle">£259,507</text>
+        <text class="a5bS" x="440" y="282" text-anchor="middle">Low, month 24</text>
+        <text class="a5bS" x="560" y="282" text-anchor="middle">Base, month 13</text>
+        <text class="a5bS" x="680" y="282" text-anchor="middle">High, month 7</text>
+        <text class="a5bN" x="390" y="316">Constructed Cinderwell. Bar heights to scale.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one cell picks the column; the same model gives three answers</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>One cell picks the case<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In the starter workbook, Inputs C4 holds 1, 2 or 3. Columns E, F and G hold the low, base and high value of each driver. Column C, the values the model uses, picks one of them:</p><pre class="fmd-code"><code>Inputs!C4    2                          1 low, 2 base, 3 high
+Inputs!C6    =CHOOSE($C$4,E6,F6,G6)     marketing spend
+Inputs!C7    =CHOOSE($C$4,E7,F7,G7)     CAC
+Inputs!C8    =CHOOSE($C$4,E8,F8,G8)     cancellation rate
+Inputs!C9    =CHOOSE($C$4,E9,F9,G9)     price per box
+Inputs!C13   =CHOOSE($C$4,E13,F13,G13)  cash at the start</code></pre><p class="fmd-codenote">The same formula runs down rows 6 to 13. The $ keeps C4 fixed when it is copied.</p><p>Calculations, Outputs and Checks read only column C. None of them knows there are three cases.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the switch shows<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Output</th><th>Low</th><th>Base</th><th>High</th></tr></thead>
+          <tbody>
+            <tr><td>Contribution per subscriber</td><td>£9.28</td><td>£10.28</td><td>£12.72</td></tr>
+            <tr><td>Payback, months</td><td>8.1</td><td>5.8</td><td>3.9</td></tr>
+            <tr><td>LTV to CAC</td><td>1.55</td><td>2.86</td><td>5.65</td></tr>
+            <tr><td>Lowest cash</td><td>-£99,869</td><td>£147,969</td><td>£259,507</td></tr>
+            <tr><td>Cash at month 24</td><td>-£99,869</td><td>£265,877</td><td>£911,170</td></tr>
+            <tr><td>Clears the bar</td><td>No</td><td>No</td><td>Yes</td></tr>
+          </tbody>
+        </table><p>The low case fails on every count: LTV to CAC below 3, payback over 6 months, and cash below £0, still falling in month 24. The high case clears all three. The base case sits between them and fails on one.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Should the switch sit on the dashboard?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Many readers want the switch next to the outputs. The two main standards differ here. The ICAEW Code allows key inputs on a dashboard "if the input is very clearly identified." The FAST Standard, a free rulebook for model layout (version 02c, July 2019), keeps inputs on their own sheets: its rule 1.01-01 says "Group or separate worksheets by type: Foundation, Workings, Presentation, and Control". Cinderwell keeps C4 on Inputs, coloured blue like every input. Either way, a reader must be able to see which case the outputs show.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Three copies.</strong> Cinderwell's first plan had three files: low, base and high, each a copy of the whole model. The finance analyst found the payment fee typed wrong and fixed it in the base file. The low and high files kept the old mistake. At the board meeting the three cases disagreed for a reason nobody could see. One model with one switch means a fix lands once and every case uses it. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers two drivers at a time</span>
+      <h2>Two drivers at a time: a table with an edge</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A two-driver table runs the model once for every pair of values and writes one output in each cell. Here, the output is the lowest cash in 24 months; the drivers are price and the monthly cancellation rate. Every other driver stays at base.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A five by five table of the lowest cash in 24 months. Columns are price 20, 22, 24, 26 and 28 pounds; rows are cancellation rates 4 to 8 percent. The whole 20 pound column is negative, and so is 22 pounds at 8 percent. A dashed line traces the edge between negative and positive cells. The base cell, 24 pounds at 6 percent, holds 147,969 pounds.">
+        <defs>
+          <filter id="a5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a5cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a5cA { font: 700 11px Inter, sans-serif; fill: #064236; }
+          .a5cH { font: 800 12px Inter, sans-serif; fill: #0F2A24; }
+          .a5cL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a5cN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a5cS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a5cSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="150" y="60" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="282" y="60" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="414" y="60" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="546" y="60" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="678" y="60" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="150" y="104" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="282" y="104" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="414" y="104" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="546" y="104" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="678" y="104" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="150" y="148" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="282" y="148" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="414" y="148" width="120" height="34" rx="10" fill="#DBEEFB"/>
+          <rect x="546" y="148" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="678" y="148" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="150" y="192" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="282" y="192" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="414" y="192" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="546" y="192" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="678" y="192" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="150" y="236" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="282" y="236" width="120" height="34" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="414" y="236" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="546" y="236" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <rect x="678" y="236" width="120" height="34" rx="10" fill="#FFFFFF"/>
+          <path d="M276 56 L276 231 L408 231 L408 278" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+        </g>
+        <text class="a5cA" x="40" y="20">LOWEST CASH IN 24 MONTHS, OTHER DRIVERS AT BASE</text>
+        <text class="a5cL" x="210" y="50" text-anchor="middle">£20</text>
+        <text class="a5cL" x="342" y="50" text-anchor="middle">£22</text>
+        <text class="a5cL" x="474" y="50" text-anchor="middle">£24</text>
+        <text class="a5cL" x="606" y="50" text-anchor="middle">£26</text>
+        <text class="a5cL" x="738" y="50" text-anchor="middle">£28</text>
+        <text class="a5cL" x="132" y="81" text-anchor="end">4%</text>
+        <text class="a5cL" x="132" y="125" text-anchor="end">5%</text>
+        <text class="a5cL" x="132" y="169" text-anchor="end">6%</text>
+        <text class="a5cL" x="132" y="213" text-anchor="end">7%</text>
+        <text class="a5cL" x="132" y="257" text-anchor="end">8%</text>
+        <text class="a5cS" x="40" y="150">Cancel</text>
+        <text class="a5cS" x="40" y="166">rate a</text>
+        <text class="a5cS" x="40" y="182">month</text>
+        <text class="a5cH" x="210.0" y="80.5" text-anchor="middle">-£33,889</text>
+        <text class="a5cH" x="342.0" y="80.5" text-anchor="middle">£98,050</text>
+        <text class="a5cH" x="474.0" y="80.5" text-anchor="middle">£169,830</text>
+        <text class="a5cH" x="606.0" y="80.5" text-anchor="middle">£215,580</text>
+        <text class="a5cH" x="738.0" y="80.5" text-anchor="middle">£247,149</text>
+        <text class="a5cH" x="210.0" y="124.5" text-anchor="middle">-£76,941</text>
+        <text class="a5cH" x="342.0" y="124.5" text-anchor="middle">£79,225</text>
+        <text class="a5cH" x="474.0" y="124.5" text-anchor="middle">£159,831</text>
+        <text class="a5cH" x="606.0" y="124.5" text-anchor="middle">£209,313</text>
+        <text class="a5cH" x="738.0" y="124.5" text-anchor="middle">£243,266</text>
+        <text class="a5cH" x="210.0" y="168.5" text-anchor="middle">-£118,302</text>
+        <text class="a5cH" x="342.0" y="168.5" text-anchor="middle">£55,656</text>
+        <text class="a5cH" x="474.0" y="168.5" text-anchor="middle">£147,969</text>
+        <text class="a5cH" x="606.0" y="168.5" text-anchor="middle">£202,245</text>
+        <text class="a5cH" x="738.0" y="168.5" text-anchor="middle">£238,223</text>
+        <text class="a5cH" x="210.0" y="212.5" text-anchor="middle">-£155,783</text>
+        <text class="a5cH" x="342.0" y="212.5" text-anchor="middle">£23,465</text>
+        <text class="a5cH" x="474.0" y="212.5" text-anchor="middle">£133,641</text>
+        <text class="a5cH" x="606.0" y="212.5" text-anchor="middle">£194,454</text>
+        <text class="a5cH" x="738.0" y="212.5" text-anchor="middle">£233,329</text>
+        <text class="a5cH" x="210.0" y="256.5" text-anchor="middle">-£189,818</text>
+        <text class="a5cH" x="342.0" y="256.5" text-anchor="middle">-£19,406</text>
+        <text class="a5cH" x="474.0" y="256.5" text-anchor="middle">£115,740</text>
+        <text class="a5cH" x="606.0" y="256.5" text-anchor="middle">£184,819</text>
+        <text class="a5cH" x="738.0" y="256.5" text-anchor="middle">£227,292</text>
+        <text class="a5cS" x="150" y="300">Red: cash falls below £0. Dashed: the edge. Pale blue: the base case.</text>
+        <text class="a5cN" x="40" y="322">Constructed Cinderwell. Price across, cancellations down; each cell is one full run.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - read the table from the edge where cash turns negative</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Read it from the edge<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Do not read 25 numbers. Find the edge where the answer changes from yes to no, and read along it. At £20 a box, cash falls below £0 at every cancellation rate. At £22, it stays above £0 until cancellations reach 8%, where it falls to -£19,406. From £24 up, every cell stays positive.</p><p>So the edge says: price matters most below £24, and cancellations decide the answer only near the edge. That tells the founder which number to watch.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the table does not test<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>This table tests one output: cash. The base cell shows £147,969, comfortably positive, yet the base case fails the bar, because LTV to CAC is 2.86. A positive cell is not a yes.</p><p>It also holds CAC and box cost still. If a lower price brought in subscribers who leave sooner, the real case would move down the table and across it at once. That is what the scenarios in Part 2 are for.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Ranking drivers, and the value that flips a decision<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Two further tools sit next to these. A tornado chart ranks many drivers by how far each one moves an answer. A switching value is the value of one driver at which a decision changes from yes to no. Both are taught in <a href="https://phoebefu6.github.io/learn-business-cases-roi-with-phoebe/">Business Cases &amp; ROI</a>. In the table above, the edge is a rough switching value for cash: between £20 and £22 at most cancellation rates.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The price cut.</strong> The marketing manager proposed £22 a box to win more subscribers. At 6% cancellations, the table says cash bottoms at £55,656: tight, but above £0. The founder read along the edge: if cancellations reached 8%, the same price takes cash to -£19,406. The decision became a question about cancellations, and the founder asked what evidence the marketing manager had about them. This story is constructed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>One switch, three cases</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Run the three cases with the switch, read the two-driver table from its edge, try the switch in the starter workbook, then build a low, base and high column set for a model of your own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: run the three cases with the switch, read the table from its edge, change Inputs C4 in the workbook, and write the low, base and high columns for your own model.">
+        <defs>
+          <filter id="a5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a5dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F2A24" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a5dB { font: 800 12px Inter, sans-serif; fill: #0B5785; }
+          .a5dL { font: 600 12px Inter, sans-serif; fill: #0F2A24; }
+          .a5dN { font: 400 12px Inter, sans-serif; fill: #46605A; }
+          .a5dS { font: 400 11px Inter, sans-serif; fill: #46605A; }
+        </style>
+        <g filter="url(#a5dSk)" fill="none" stroke="#0F2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(70 38) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#DBEEFB"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M160 74 L204 74" marker-end="url(#a5dAr)"/>
+          <rect x="216" y="36" width="130" height="18" fill="#DCEBE6"/><rect x="216" y="54" width="26" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="242" y="54" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="54" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="294" y="54" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="54" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="216" y="72" width="26" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="242" y="72" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="72" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="294" y="72" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="72" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="216" y="90" width="26" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="242" y="90" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="268" y="90" width="26" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="294" y="90" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="90" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="216" y="108" width="26" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="242" y="108" width="26" height="18" fill="#FEF2F2" stroke-width="1.2"/><rect x="268" y="108" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="294" y="108" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="320" y="108" width="26" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="216" y="36" width="130" height="90" fill="none"/>
+          <path d="M358 74 L402 74" marker-end="url(#a5dAr)"/>
+          <rect x="414" y="36" width="120" height="18" fill="#DCEBE6"/><rect x="414" y="54" width="30" height="18" fill="#DBEEFB" stroke-width="1.2"/><rect x="444" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="474" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="504" y="54" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="414" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="444" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="474" y="72" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="504" y="72" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="414" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="444" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="474" y="90" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="504" y="90" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="414" y="108" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="444" y="108" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="474" y="108" width="30" height="18" fill="#D1EDE4" stroke-width="1.2"/><rect x="504" y="108" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="414" y="36" width="120" height="90" fill="none"/>
+          <path d="M546 74 L590 74" marker-end="url(#a5dAr)"/>
+          <path d="M604 30 L658 30 L674 46 L674 118 L604 118 Z" fill="#FFFFFF"/><path d="M658 30 L658 46 L674 46"/><path d="M616 60 L662 60" stroke="#46605A" stroke-width="1.4"/><path d="M616 73 L648 73" stroke="#46605A" stroke-width="1.4"/><path d="M616 86 L662 86" stroke="#46605A" stroke-width="1.4"/><path d="M616 99 L648 99" stroke="#46605A" stroke-width="1.4"/>
+          <g transform="translate(700 50) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D1EDE4"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D1EDE4"/></g>
+        </g>
+        <text class="a5dB" x="105" y="156" text-anchor="middle">Three cases</text>
+        <text class="a5dS" x="105" y="174" text-anchor="middle">6 min</text>
+        <text class="a5dL" x="281" y="156" text-anchor="middle">Read the edge</text>
+        <text class="a5dS" x="281" y="174" text-anchor="middle">5 min</text>
+        <text class="a5dL" x="474" y="156" text-anchor="middle">Inputs C4</text>
+        <text class="a5dS" x="474" y="174" text-anchor="middle">5 min</text>
+        <text class="a5dL" x="720" y="156" text-anchor="middle">Your own cases</text>
+        <text class="a5dS" x="720" y="174" text-anchor="middle">6 min</text>
+        <text class="a5dN" x="30" y="222">One model, one switch: a fix lands once and every case uses it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - switch, edge, workbook, your own</figcaption>
+    </figure>
+
+    <div id="fmd-bench" data-mode="scenario"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Three cases.</strong> Six minutes. In <em>One switch, three cases</em> above, pick <em>Low</em>, <em>Base</em> and <em>High</em> in turn. For each, write down LTV to CAC, the months to earn back CAC, the lowest cash and its month, and whether the case clears the bar. Then say which single output fails first in the low case.</p>
+        <div class="prompt-box good"><span class="label">★ The three cases, after you have tried</span>          Low        Base       High
+LTV/CAC   1.55       2.86       5.65
+Payback   8.1        5.8        3.9 months
+Lowest    -£99,869   £147,969   £259,507
+ month    24         13         7
+Clears    No         No         Yes
+
+Low fails on all three counts. Base fails
+on LTV to CAC only. High clears all three.</div>
+      </div>
+      <div class="step">
+        <p><strong>Read the edge.</strong> Five minutes. In <em>Two drivers at a time</em>, click cells to load them above. Find the edge where the lowest cash turns negative. Then click the base cell, £24 at 6%, and read the verdict line: does a positive cell mean yes?</p>
+        <div class="prompt-box good"><span class="label">★ The edge, after you have tried</span>£20  negative at every rate (-£33,889 at 4%
+     to -£189,818 at 8%)
+£22  negative only at 8% (-£19,406)
+£24  and above: positive in every cell
+
+Base cell: £147,969, but the verdict is
+No. LTV to CAC is 2.86, below 3. The table
+tests cash only.</div>
+      </div>
+      <div class="step">
+        <p><strong>The switch in the workbook.</strong> Five minutes. Open <code>cinderwell-model.xlsx</code> from <a href="https://github.com/phoebefu6/learn-financial-modelling-with-phoebe/tree/main/starter">the starter</a> in Excel, Google Sheets or Numbers. On Inputs, change C4 from 2 to 1, then to 3. Watch Outputs C8 and C12, and Checks C10. On paper: write the low and high value of four drivers, and work out contribution per subscriber for each case by hand.</p>
+        <div class="prompt-box good"><span class="label">★ What moves, after you have tried</span>C4   Outputs C8    Outputs C12   Checks C10
+1    -£99,869      No            TRUE
+2    £147,969      No            TRUE
+3    £259,507      Yes           TRUE
+
+Contribution by hand:
+low   £24 x (1 - 3%) - £14    = £9.28
+high  £26 x (1 - 3%) - £12.50 = £12.72</div>
+      </div>
+      <div class="step">
+        <p><strong>Your own cases.</strong> Six minutes. For a model you use, pick three or four drivers that would move together in a bad year. Write one line saying what that year looks like, then the low, base and high value of each driver, with its source. Add a switch cell, and CHOOSE in the column the model reads.</p>
+        <div class="prompt-box good"><span class="label">★ Cinderwell's low case, as written</span>Story   Ad prices rise after a rival launches;
+        newer subscribers leave sooner; the
+        supplier raises prices.
+CAC            £60  -&gt;  £75   last quarter's
+                              worst month
+Cancel rate    6%   -&gt;  8%    worst month in
+                              billing history
+Cost per box   £13  -&gt;  £14   supplier quote
+Switch  Inputs C4: 1 low, 2 base, 3 high</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">Scenarios that are not scenarios</span>Cinderwell_low.xlsx, Cinderwell_base_v3.xlsx,
+Cinderwell_high_FINAL.xlsx: three copies.
+Low case: cancellations 8%, nothing else.
+High case: every driver at its best value.
+No line saying what year each one describes.
+
+Which file has the fee fix?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Write a low and a high case for a model you use. Give each a one-line story of the year it describes, and say which drivers move together in it.</li>
+      <li>Replace any copied scenario files with one switch cell and CHOOSE, so every case runs through the same formulas.</li>
+      <li>Build a five by five table of one output against two drivers. Mark the edge where the answer changes, and write one sentence about what it tells the person who decides.</li>
+      <li>List what your table does not test: the outputs it leaves out and the drivers it holds still.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · The board asks: what happens if cancellations rise to 8%, everything else as planned? What has it asked for?</p>
+      <button class="qopt" type="button">A · A scenario, because the answer describes a possible future</button>
+      <button class="qopt" type="button">B · A sensitivity: one driver moves and the rest are held still</button>
+      <button class="qopt" type="button">C · A check, because it compares two numbers</button>
+      <button class="qopt" type="button">D · A low case, because 8% is Cinderwell's low value</button>
+      <p class="qwhy">One driver moves and the rest stay at base: that is a sensitivity. A low case moves CAC and box cost as well, and gives a much worse answer: -£99,869 instead of £115,740.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why does Cinderwell use one switch cell instead of three copies of the model?</p>
+      <button class="qopt" type="button">A · A fix made once reaches every case, because all three run through the same formulas</button>
+      <button class="qopt" type="button">B · CHOOSE calculates faster than three separate files</button>
+      <button class="qopt" type="button">C · Three copies would break the FAST rule on units</button>
+      <button class="qopt" type="button">D · One switch makes the low case look less bad</button>
+      <p class="qwhy">Copies drift. A fix lands in one and not the others, and the cases disagree for reasons nobody can see. One model with a switch keeps them the same.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · In the two-driver table, £24 at 6% shows lowest cash of £147,969. What can you conclude?</p>
+      <button class="qopt" type="button">A · The base case clears the bar</button>
+      <button class="qopt" type="button">B · Price no longer matters at 6%</button>
+      <button class="qopt" type="button">C · Cancellations above 6% would make cash negative</button>
+      <button class="qopt" type="button">D · Cash passes at base, but the table says nothing about LTV to CAC, which fails at 2.86</button>
+      <p class="qwhy">The table tests one output. The base case passes on cash and payback but fails on LTV to CAC. Cash stays positive at £24 even at 8%: £115,740.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Scenario and sensitivity analysis, and the line on not confusing them</span><span class="note">Tim Vipond, Corporate Finance Institute, Scenario Analysis (6 April 2020) and What is Sensitivity Analysis? (7 April 2020). Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">A model as an engine for scenarios and sensitivities; key inputs on dashboards if very clearly identified</span><span class="note">ICAEW Financial Modelling Code, launched late 2018; the PDF served is the 2024 printing</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Separate worksheets by type: Foundation, Workings, Presentation, Control</span><span class="note">FAST Standard 02c, July 2019, rule 1.01-01</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">LTV's inputs are interdependent</span><span class="note">Bill Gurley, Above the Crowd, 4 September 2012</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The three cases, the switch and the two-driver table</span><span class="note">Calculated from Cinderwell's drivers. A separate Python program, the page and the starter workbook, recalculated in a spreadsheet app, give the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Cinderwell, its cases and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Sensitivity</b><span>One or two drivers move; the rest hold.</span></div>
+      <div class="cheat-item"><b>Scenario</b><span>Several move together: one possible year.</span></div>
+      <div class="cheat-item"><b>One switch</b><span>Inputs C4 picks low, base or high.</span></div>
+      <div class="cheat-item"><b>CHOOSE</b><span>=CHOOSE($C$4,E6,F6,G6) in column C.</span></div>
+      <div class="cheat-item"><b>Read the edge</b><span>Where yes turns to no.</span></div>
+      <div class="cheat-item"><b>One output</b><span>A table tests only what it shows.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Every case today ran through the same formulas, so one wrong formula is wrong in all three. Session 6 adds checks that can fail, and reviews a copy of Cinderwell's model with six planted mistakes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 5 of 6 · learn-financial-modelling-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a4-unit-economics.html">← Prev: Unit economics</a> &nbsp;·&nbsp; <a href="a6-checks-and-the-model-review.html">Next: Checks and the model review →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
